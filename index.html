@@ -2,183 +2,818 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ali Son's Sisodiya Marble — Makrana</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>ALI SON'S SISODIYA — Luxury in Every Marble</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #0b0a08;
-      --card: #151411;
-      --card-2: #1c1a16;
-      --border: #2b271e;
-      --gold: #d4af37;
-      --gold-light: #f3d26b;
-      --text: #f5f2ea;
-      --muted: #9a9384;
-      --wa: #1ea952;
+      --bg-dark: #0e0d0a;
+      --bg-drawer: #100f0c;
+      --bg-cream: #f8f7f3;
+      --card: #ffffff;
+      --gold: #cfa334;
+      --gold-soft: #f5ebd1;
+      --text-dark: #1c1a16;
+      --text-muted: #6f6a60;
+      --border: #e9e5da;
+      --radius: 16px;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; }
-    body { background: var(--bg); color: var(--text); min-height: 100vh; padding-bottom: 40px; }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #14120d;
+      color: var(--text-dark);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 480px;
+      min-height: 100vh;
+      background: var(--bg-cream);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow-x: hidden;
+      box-shadow: 0 0 40px rgba(0,0,0,0.45);
+    }
 
     /* Header */
-    header {
-      position: sticky; top: 0; z-index: 50;
-      background: rgba(11,10,8,0.95); backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--border);
-      padding: 14px 18px; display: flex; align-items: center; justify-content: space-between;
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--bg-dark);
+      color: var(--gold);
+      height: 58px;
+      padding: 0 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(207,163,52,0.18);
     }
-    .brand { display: flex; align-items: center; gap: 10px; }
-    .logo {
-      width: 38px; height: 38px; border-radius: 50%; border: 1.5px solid var(--gold);
-      display: grid; place-items: center; font-family: 'Cinzel', serif; color: var(--gold); font-weight: 700; font-size: 13px;
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border: none;
+      background: transparent;
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      cursor: pointer;
+      position: relative;
     }
-    .brand-name { font-family: 'Cinzel', serif; font-size: 15px; font-weight: 700; color: var(--gold-light); letter-spacing: 0.5px; }
-    .brand-sub { font-size: 10px; color: var(--muted); }
+    .icon-btn.gold-outline {
+      border: 1px solid rgba(207,163,52,0.35);
+      color: var(--gold);
+      background: rgba(207,163,52,0.08);
+    }
+    .brand-title {
+      font-family: 'Cinzel', serif;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 1.4px;
+      color: var(--gold);
+      text-transform: uppercase;
+      text-align: center;
+      flex: 1;
+    }
+    .header-actions { display: flex; align-items: center; gap: 6px; }
+    .badge {
+      position: absolute;
+      top: 2px;
+      right: 2px;
+      min-width: 17px;
+      height: 17px;
+      border-radius: 999px;
+      background: var(--gold);
+      color: #111;
+      font-size: 10px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 4px;
+    }
+    .badge.hidden { display: none; }
+
+    /* Main Views */
+    .main-content {
+      flex: 1;
+      padding: 16px 14px 86px;
+    }
+    .view { display: none; animation: fadeIn 0.2s ease; }
+    .view.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Hero Banner */
+    .hero-card {
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      height: 196px;
+      margin-bottom: 14px;
+      background: #1a1814;
+    }
+    .hero-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(14,13,10,0.88) 0%, rgba(14,13,10,0.38) 65%, rgba(14,13,10,0.12) 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 18px 16px;
+    }
+    .hero-overlay h2 {
+      font-family: 'Cinzel', serif;
+      color: #fff;
+      font-size: 20px;
+      letter-spacing: 0.6px;
+      margin-bottom: 4px;
+    }
+    .hero-overlay p {
+      color: rgba(255,255,255,0.88);
+      font-size: 12.5px;
+      margin-bottom: 12px;
+    }
     .btn-gold {
-      background: linear-gradient(135deg, #f3d26b, #c89d28); color: #111;
-      border: none; padding: 8px 15px; border-radius: 999px; font-size: 12px; font-weight: 700;
-      cursor: pointer; text-decoration: none; display: inline-block;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: var(--gold);
+      color: #14120d;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      width: fit-content;
+    }
+    .btn-gold.full { width: 100%; padding: 13px 16px; font-size: 14px; border-radius: 12px; }
+    .btn-outline-white {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text-dark);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
     }
 
-    /* Maintenance Banner */
-    #maintBanner {
-      display: none; background: #2b1d0c; color: #f5b942; text-align: center;
-      padding: 10px; font-size: 12px; border-bottom: 1px solid #4c3314;
+    /* Quick Grid */
+    .quick-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .quick-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-dark);
+    }
+    .quick-card svg { color: var(--gold); flex-shrink: 0; }
+
+    .quote-banner {
+      width: 100%;
+      background: #fcfaf4;
+      border: 1px solid rgba(207,163,52,0.45);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-dark);
+      cursor: pointer;
+      margin-bottom: 20px;
+    }
+    .quote-banner svg { color: var(--gold); }
+
+    /* Section Header */
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+    .section-head span {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+    .section-head button {
+      border: none;
+      background: transparent;
+      color: var(--gold);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
     }
 
-    /* Hero */
-    .hero {
-      max-width: 1060px; margin: 16px auto; padding: 48px 22px; border-radius: 16px;
-      border: 1px solid var(--border); background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.75)), #14120e;
-      background-size: cover; background-position: center; text-align: left;
+    /* Featured Card */
+    .featured-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 10px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
     }
-    .hero h1 { font-family: 'Cinzel', serif; font-size: 26px; color: #fff; max-width: 560px; margin-bottom: 8px; line-height: 1.25; }
-    .hero p { font-size: 14px; color: #ddd; margin-bottom: 18px; }
+    .featured-card img {
+      width: 72px;
+      height: 72px;
+      border-radius: 12px;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+    .featured-info h4 { font-size: 14px; font-weight: 700; margin-bottom: 3px; }
+    .featured-info p { font-size: 12px; color: var(--text-muted); margin-bottom: 6px; }
+    .pill {
+      display: inline-block;
+      background: var(--gold-soft);
+      color: #6b5212;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
 
-    /* Sections */
-    .container { max-width: 1060px; margin: 0 auto; padding: 0 16px; }
-    .sec-head { display: flex; justify-content: space-between; align-items: center; margin: 28px 0 14px; flex-wrap: wrap; gap: 10px; }
-    .sec-title { font-family: 'Cinzel', serif; font-size: 18px; color: var(--gold-light); letter-spacing: 0.5px; }
-
-    /* Filter chips */
-    .chips { display: flex; gap: 8px; flex-wrap: wrap; }
+    /* Filter Chips */
+    .chips {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 12px;
+      margin-bottom: 4px;
+      scrollbar-width: none;
+    }
+    .chips::-webkit-scrollbar { display: none; }
     .chip {
-      background: var(--card); border: 1px solid var(--border); color: var(--muted);
-      padding: 6px 14px; border-radius: 999px; font-size: 12px; cursor: pointer;
+      white-space: nowrap;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text-dark);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
     }
-    .chip.active { background: var(--gold); color: #111; border-color: var(--gold); font-weight: 700; }
-
-    /* Grid */
-    .grid { display: grid; grid-template-columns: repeat(1, 1fr); gap: 14px; }
-    @media (min-width: 600px) { .grid { grid-template-columns: repeat(2, 1fr); } }
-    @media (min-width: 900px) { .grid { grid-template-columns: repeat(3, 1fr); } }
-
-    .card {
-      background: var(--card); border: 1px solid var(--border); border-radius: 14px; overflow: hidden;
-      display: flex; flex-direction: column;
+    .chip.active {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: #14120d;
     }
-    .card-img { width: 100%; height: 190px; object-fit: cover; background: #1e1c17; display: block; }
-    .card-body { padding: 14px; flex: 1; display: flex; flex-direction: column; }
-    .tag { font-size: 10px; color: var(--gold); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; }
-    .card-title { font-size: 15px; font-weight: 700; margin-bottom: 4px; }
-    .price { font-size: 14px; font-weight: 700; color: var(--gold-light); margin-bottom: 6px; }
-    .desc { font-size: 12px; color: var(--muted); margin-bottom: 12px; line-height: 1.5; flex: 1; }
-    .wa-btn {
-      background: var(--wa); color: #fff; text-align: center; text-decoration: none;
-      padding: 10px; border-radius: 10px; font-size: 12px; font-weight: 700; display: block;
+
+    /* Product Grid */
+    .product-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .product-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .product-img-wrap {
+      position: relative;
+      height: 128px;
+      background: #eae7df;
+    }
+    .product-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .wish-btn {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(14,13,10,0.55);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .wish-btn.active { color: var(--gold); background: rgba(14,13,10,0.78); }
+    .product-body { padding: 10px; }
+    .product-body h4 {
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-bottom: 2px;
+    }
+    .product-body p { font-size: 11.5px; color: var(--text-muted); }
+
+    /* Gallery Grid */
+    .gallery-sub { font-size: 12.5px; color: var(--text-muted); margin-bottom: 12px; }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .gallery-card {
+      position: relative;
+      height: 150px;
+      border-radius: 14px;
+      overflow: hidden;
+      cursor: pointer;
+      background: #222;
+    }
+    .gallery-card img { width: 100%; height: 100%; object-fit: cover; }
+    .gallery-card span {
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      padding: 24px 10px 10px;
+      background: linear-gradient(transparent, rgba(0,0,0,0.82));
+      color: #fff;
+      font-size: 12px;
+      font-weight: 600;
     }
 
     /* Enquiry Form */
-    .form-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 20px; margin-top: 28px; }
-    .input, textarea {
-      width: 100%; background: #0f0e0b; border: 1px solid var(--border); color: var(--text);
-      padding: 11px 12px; border-radius: 10px; font-size: 13px; margin-bottom: 10px; outline: none;
+    .form-group { margin-bottom: 14px; }
+    .form-group label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--text-dark);
     }
-    .input:focus, textarea:focus { border-color: var(--gold); }
-    .form-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
-    @media (min-width: 600px) { .form-grid { grid-template-columns: 1fr 1fr; } }
+    .form-group input, .form-group textarea {
+      width: 100%;
+      border: 1px solid var(--border);
+      background: #fff;
+      border-radius: 12px;
+      padding: 12px;
+      font-family: inherit;
+      font-size: 13.5px;
+      color: var(--text-dark);
+      outline: none;
+    }
+    .form-group textarea { min-height: 105px; resize: vertical; }
+    .form-group input:focus, .form-group textarea:focus { border-color: var(--gold); }
+    .form-stack { display: flex; flex-direction: column; gap: 10px; margin-top: 8px; }
 
-    .empty { color: var(--muted); font-size: 13px; padding: 20px; text-align: center; background: var(--card); border: 1px solid var(--border); border-radius: 12px; grid-column: 1 / -1; }
-    footer { text-align: center; margin-top: 36px; font-size: 11px; color: var(--muted); }
+    /* Wishlist List */
+    .wish-item {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+    .wish-item img { width: 64px; height: 64px; border-radius: 10px; object-fit: cover; }
+    .wish-item-info { flex: 1; }
+    .wish-item-info h4 { font-size: 14px; font-weight: 700; margin-bottom: 2px; }
+    .wish-item-info p { font-size: 12px; color: var(--text-muted); }
+    .trash-btn {
+      border: none;
+      background: transparent;
+      color: #8f887b;
+      padding: 8px;
+      cursor: pointer;
+    }
+
+    /* New Arrivals */
+    .arrival-banner {
+      background: var(--bg-dark);
+      color: #fff;
+      border-radius: 16px;
+      padding: 18px 16px;
+      margin-bottom: 14px;
+    }
+    .arrival-banner .tag {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+    .arrival-banner h3 {
+      font-family: 'Cinzel', serif;
+      font-size: 18px;
+      margin-bottom: 6px;
+    }
+    .arrival-banner p { font-size: 12.5px; color: rgba(255,255,255,0.78); }
+    .arrival-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+    .arrival-card img { width: 100%; height: 175px; object-fit: cover; display: block; }
+    .arrival-card-body { padding: 12px 14px; }
+    .arrival-card-body h4 { font-size: 14.5px; font-weight: 700; margin-bottom: 3px; }
+    .arrival-card-body p { font-size: 12px; color: var(--text-muted); }
+
+    /* Info Box (About/Contact/Settings) */
+    .info-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 12px;
+      font-size: 13.5px;
+      line-height: 1.55;
+    }
+    .info-card h3 { font-family: 'Cinzel', serif; font-size: 16px; margin-bottom: 8px; }
+
+    /* Bottom Nav */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 480px;
+      height: 68px;
+      background: var(--bg-dark);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      align-items: center;
+      padding: 6px 8px;
+      z-index: 45;
+      border-top: 1px solid rgba(207,163,52,0.18);
+    }
+    .nav-item {
+      border: none;
+      background: transparent;
+      color: #bdb8ad;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 500;
+      height: 52px;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+    .nav-item.active {
+      color: var(--gold);
+      background: rgba(207,163,52,0.14);
+      font-weight: 600;
+    }
+
+    /* Drawer */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.62);
+      z-index: 60;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease;
+    }
+    .drawer-backdrop.open { opacity: 1; pointer-events: auto; }
+    .drawer {
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: 280px;
+      max-width: 82vw;
+      background: var(--bg-drawer);
+      color: #fff;
+      z-index: 70;
+      transform: translateX(-100%);
+      transition: transform 0.25s ease;
+      display: flex;
+      flex-direction: column;
+    }
+    .drawer.open { transform: translateX(0); }
+    .drawer-head {
+      padding: 20px 16px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+    }
+    .drawer-head h3 {
+      font-family: 'Cinzel', serif;
+      color: var(--gold);
+      font-size: 15px;
+      letter-spacing: 0.8px;
+      margin-bottom: 4px;
+    }
+    .drawer-head p { font-size: 12px; color: #bdb8ad; }
+    .drawer-links { flex: 1; overflow-y: auto; padding: 10px 0; }
+    .drawer-sep { height: 1px; background: rgba(255,255,255,0.08); margin: 8px 16px; }
+    .drawer-btn {
+      width: 100%;
+      border: none;
+      background: transparent;
+      color: #f0ece3;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 13px 18px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      text-align: left;
+    }
+    .drawer-btn svg { color: var(--gold); }
+    .drawer-foot {
+      padding: 14px 18px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      font-size: 12px;
+      color: #8f887b;
+    }
+
+    /* Lightbox & Toast */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.92);
+      z-index: 90;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: 100%; max-height: 76vh; border-radius: 12px; object-fit: contain; }
+    .lightbox p { color: #fff; margin-top: 12px; font-size: 14px; font-weight: 600; }
+    .toast {
+      position: fixed;
+      bottom: 80px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1c1a16;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      z-index: 95;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+    .toast.show { opacity: 1; }
+    .empty-state { text-align: center; padding: 48px 20px; color: var(--text-muted); font-size: 13.5px; }
   </style>
 </head>
 <body>
-
-  <div id="maintBanner">Notice: Our catalogue is currently being updated. Please check back shortly or WhatsApp us directly.</div>
-
-  <header>
-    <div class="brand">
-      <div class="logo">AS</div>
-      <div>
-        <div class="brand-name">Ali Son's Sisodiya Marble</div>
-        <div class="brand-sub">Makrana, Rajasthan • Premium Stone & Art</div>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <button class="icon-btn" id="leftNavBtn" aria-label="Menu">
+        <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+      <div class="brand-title" id="topbarTitle">ALI SON'S SISODIYA</div>
+      <div class="header-actions">
+        <button class="icon-btn" onclick="openView('wishlist')" aria-label="Wishlist">
+          <svg width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+            <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/>
+          </svg>
+          <span class="badge hidden" id="wishBadge">0</span>
+        </button>
+        <button class="icon-btn gold-outline" onclick="openView('arrivals')" aria-label="New Arrivals">
+          <svg width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+            <path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/>
+          </svg>
+        </button>
       </div>
-    </div>
-    <a href="#enquiry" class="btn-gold">Get Quote</a>
-  </header>
+    </header>
 
-  <div class="container">
-    <!-- Hero Banner -->
-    <section class="hero" id="heroBanner">
-      <h1 id="heroTitle">PREMIUM MARBLE FOR YOUR DREAM SPACES</h1>
-      <p id="heroSub">For Luxury Interiors</p>
-      <a href="#products" class="btn-gold" id="heroCta">Explore Collection</a>
-    </section>
-
-    <!-- Products -->
-    <section id="products">
-      <div class="sec-head">
-        <div class="sec-title">OUR MARBLE COLLECTION</div>
-        <div class="chips" id="prodChips">
-          <button class="chip active" onclick="filterProducts('All', this)">All</button>
-          <button class="chip" onclick="filterProducts('Premium Marble', this)">Premium Marble</button>
-          <button class="chip" onclick="filterProducts('Albeta Marble', this)">Albeta</button>
-          <button class="chip" onclick="filterProducts('Dungri Marble', this)">Dungri</button>
-          <button class="chip" onclick="filterProducts('Italian Marble', this)">Italian</button>
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- HOME VIEW -->
+      <section class="view active" id="view-home">
+        <div class="hero-card">
+          <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=80" alt="Premium Marble">
+          <div class="hero-overlay">
+            <h2>PREMIUM MARBLE</h2>
+            <p>For Your Dream Spaces</p>
+            <button class="btn-gold" onclick="openView('products')">Explore Collection →</button>
+          </div>
         </div>
-      </div>
-      <div class="grid" id="productGrid"><div class="empty">Loading products...</div></div>
-    </section>
 
-    <!-- Gallery -->
-    <section id="gallery">
-      <div class="sec-head">
-        <div class="sec-title">PROJECT GALLERY</div>
-        <div class="chips" id="galChips">
-          <button class="chip active" onclick="filterGallery('All', this)">All</button>
-          <button class="chip" onclick="filterGallery('Temples', this)">Temples</button>
-          <button class="chip" onclick="filterGallery('Mosques', this)">Mosques</button>
-          <button class="chip" onclick="filterGallery('Inlay', this)">Inlay</button>
+        <div class="quick-grid">
+          <button class="quick-card" onclick="filterAndGo('Temple Work')">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M3 21h18M5 21V9l7-5 7 5v12M9 21v-6h6v6"/></svg>
+            Temples
+          </button>
+          <button class="quick-card" onclick="filterAndGo('Mosque Work')">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M4 21h16M6 21V11a6 6 0 0 1 12 0v10M12 2v3"/></svg>
+            Mosque Work
+          </button>
+          <button class="quick-card" onclick="filterAndGo('Slabs')">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M12 3L2 8l10 5 10-5-10-5zM2 14l10 5 10-5"/></svg>
+            Slabs
+          </button>
+          <button class="quick-card" onclick="openView('gallery')">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 16l5-5 4 4 3-3 6 6"/></svg>
+            Gallery
+          </button>
         </div>
-      </div>
-      <div class="grid" id="galleryGrid"><div class="empty">Loading gallery...</div></div>
-    </section>
 
-    <!-- Enquiry Form -->
-    <section id="enquiry" class="form-card">
-      <div class="sec-title" style="margin-bottom:6px;">REQUEST A QUOTE</div>
-      <p style="font-size:12px;color:var(--muted);margin-bottom:14px;">Submit your requirement — it goes directly to our Admin Control Center.</p>
-      <div class="form-grid">
-        <input id="enqName" class="input" placeholder="Your Full Name *" />
-        <input id="enqPhone" class="input" placeholder="WhatsApp Number (e.g. 9198XXXXXXXX) *" />
-      </div>
-      <div class="form-grid">
-        <input id="enqItem" class="input" placeholder="Marble / Work Needed (e.g. Makrana White 1000 sq.ft)" />
-        <input id="enqAmount" type="number" class="input" placeholder="Approx. Budget (₹) — Optional" />
-      </div>
-      <button class="btn-gold" style="width:100%;padding:12px;" onclick="submitEnquiry()">Send Enquiry</button>
-      <div id="enqStatus" style="font-size:12px;margin-top:10px;color:#4ade80;display:none;">Enquiry sent successfully! We will contact you on WhatsApp soon.</div>
-    </section>
+        <button class="quote-banner" onclick="openView('enquiry')">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>
+          Request Quotation / Enquiry
+        </button>
 
-    <footer>
-      © 2026 Ali Son's Sisodiya Marble • Makrana, Rajasthan
-    </footer>
+        <div class="section-head">
+          <span>Featured Marble</span>
+          <button onclick="openView('products')">View All</button>
+        </div>
+        <div id="featuredContainer"></div>
+      </section>
+
+      <!-- PRODUCTS VIEW -->
+      <section class="view" id="view-products">
+        <div class="chips" id="categoryChips"></div>
+        <div class="product-grid" id="productGrid"></div>
+      </section>
+
+      <!-- GALLERY VIEW -->
+      <section class="view" id="view-gallery">
+        <p class="gallery-sub">Tap any project to preview full screen.</p>
+        <div class="gallery-grid" id="galleryGrid"></div>
+      </section>
+
+      <!-- ENQUIRY VIEW -->
+      <section class="view" id="view-enquiry">
+        <form id="enquiryForm">
+          <div class="form-group">
+            <label>Full Name *</label>
+            <input type="text" id="enqName" placeholder="Enter your name" required />
+          </div>
+          <div class="form-group">
+            <label>Phone Number *</label>
+            <input type="tel" id="enqPhone" placeholder="+91 99000 00000" required />
+          </div>
+          <div class="form-group">
+            <label>Message</label>
+            <textarea id="enqMsg" placeholder="Tell us about your marble requirement, quantity, or project..."></textarea>
+          </div>
+          <div class="form-stack">
+            <button type="submit" class="btn-gold full" id="enqSubmitBtn">Send Enquiry</button>
+            <button type="button" class="btn-outline-white" onclick="openWhatsApp()">
+              <span style="color:#16a34a;font-size:17px;">●</span> Chat on WhatsApp
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- WISHLIST VIEW -->
+      <section class="view" id="view-wishlist">
+        <div id="wishlistContainer"></div>
+      </section>
+
+      <!-- NEW ARRIVALS VIEW -->
+      <section class="view" id="view-arrivals">
+        <div class="arrival-banner">
+          <div class="tag">JUST ARRIVED</div>
+          <h3>2026 MAKRANA COLLECTION</h3>
+          <p>Hand-selected pure white slabs &amp; temple carvings.</p>
+        </div>
+        <div id="arrivalsContainer"></div>
+      </section>
+
+      <!-- ABOUT US VIEW -->
+      <section class="view" id="view-about">
+        <div class="info-card">
+          <h3>Ali Son's Sisodiya</h3>
+          <p>Located in Makrana, Rajasthan, we specialize in premium Makrana White Marble, Albeta, Dungri, luxury bookmatched slabs, temple carving, mandirs, and mosque jali &amp; mihrab work.</p>
+        </div>
+      </section>
+
+      <!-- CONTACT US VIEW -->
+      <section class="view" id="view-contact">
+        <div class="info-card">
+          <h3>Visit &amp; Contact</h3>
+          <p><strong>Location:</strong> Makrana, Rajasthan, India</p>
+          <p style="margin-top:8px;"><button class="btn-gold" onclick="openWhatsApp()">Chat on WhatsApp</button></p>
+        </div>
+      </section>
+
+      <!-- SETTINGS VIEW -->
+      <section class="view" id="view-settings">
+        <div class="info-card">
+          <h3>App Settings</h3>
+          <p>Connected to Firebase project: <strong>alisonssisodiyamarble</strong></p>
+          <p style="margin-top:10px;"><button class="btn-outline-white" onclick="clearWishlist()">Clear Saved Wishlist</button></p>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+      <button class="nav-item active" data-view="home" onclick="openView('home')">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1v-9.5z"/></svg>
+        Home
+      </button>
+      <button class="nav-item" data-view="products" onclick="openView('products')">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path d="M12 2l9 5-9 5-9-5 9-5zM3 12l9 5 9-5M3 17l9 5 9-5"/></svg>
+        Products
+      </button>
+      <button class="nav-item" data-view="gallery" onclick="openView('gallery')">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 16l5-5 4 4 3-3 6 6"/></svg>
+        Gallery
+      </button>
+      <button class="nav-item" data-view="enquiry" onclick="openView('enquiry')">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+        Enquiry
+      </button>
+    </nav>
   </div>
 
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import { getFirestore, collection, doc, getDocs, getDoc, addDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+  <!-- Side Drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop" onclick="toggleDrawer(false)"></div>
+  <aside class="drawer" id="drawer">
+    <div class="drawer-head">
+      <div>
+        <h3>ALI SON'S SISODIYA</h3>
+        <p>Luxury in Every Marble</p>
+      </div>
+      <button class="icon-btn" onclick="toggleDrawer(false)" aria-label="Close">✕</button>
+    </div>
+    <div class="drawer-links">
+      <button class="drawer-btn" onclick="drawerGo('home')">Home</button>
+      <button class="drawer-btn" onclick="drawerGo('products')">Products</button>
+      <button class="drawer-btn" onclick="drawerGo('gallery')">Gallery</button>
+      <button class="drawer-btn" onclick="drawerGo('enquiry')">Enquiry</button>
+      <div class="drawer-sep"></div>
+      <button class="drawer-btn" onclick="drawerGo('wishlist')">Wishlist</button>
+      <button class="drawer-btn" onclick="drawerGo('arrivals')">New Arrivals</button>
+      <button class="drawer-btn" onclick="drawerGo('about')">About Us</button>
+      <button class="drawer-btn" onclick="drawerGo('contact')">Contact Us</button>
+      <button class="drawer-btn" onclick="drawerGo('settings')">Settings</button>
+    </div>
+    <div class="drawer-foot">Makrana, Rajasthan, India</div>
+  </aside>
 
+  <!-- Fullscreen Lightbox -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <img id="lightboxImg" src="" alt="">
+    <p id="lightboxCaption"></p>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <!-- Firebase Compat SDK -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script>
     const firebaseConfig = {
       apiKey: "AIzaSyBplGKqumGHjj3BIx6NDJPwISsVDNrI4GA",
       authDomain: "alisonssisodiyamarble.firebaseapp.com",
@@ -189,113 +824,300 @@
       measurementId: "G-W5BKDE3XCE"
     };
 
-    const app = initializeApp(firebaseConfig);
-    const db = getFirestore(app);
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.firestore();
 
-    let products = [];
-    let gallery = [];
-    let waNumber = '';
+    // Default fallback data
+    let products = [
+      {
+        id: 'p1',
+        name: 'Makrana White Marble',
+        category: 'White Marble',
+        subtitle: 'Premium Quality • Pure White',
+        image: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=700&q=80',
+        featured: false,
+        isNew: true
+      },
+      {
+        id: 'p2',
+        name: 'Temple Carving & Mandirs',
+        category: 'Temple Work',
+        subtitle: 'Hand-Chiseled Sacred Architecture',
+        image: 'https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&w=700&q=80',
+        featured: false,
+        isNew: true
+      },
+      {
+        id: 'p3',
+        name: 'Mosque Jali & Mihrab',
+        category: 'Mosque Work',
+        subtitle: 'Traditional Islamic Craftsmanship',
+        image: 'https://images.unsplash.com/photo-1564507592333-c60657eea523?auto=format&fit=crop&w=700&q=80',
+        featured: false,
+        isNew: false
+      },
+      {
+        id: 'p4',
+        name: 'Luxury Bookmatched Slabs',
+        category: 'Slabs',
+        subtitle: 'Statement Walls & Flooring',
+        image: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=700&q=80',
+        featured: true,
+        badge: 'Bookmatched',
+        isNew: false
+      }
+    ];
 
-    window.filterProducts = function(cat, btn) {
-      document.querySelectorAll('#prodChips .chip').forEach(c => c.classList.remove('active'));
-      btn.classList.add('active');
-      const list = cat === 'All' ? products : products.filter(p => p.category === cat);
-      renderProducts(list);
+    let galleryItems = [
+      { id: 'g1', title: 'Makrana White Marble', image: products[0].image },
+      { id: 'g2', title: 'Temple Carving & Mandirs', image: products[1].image },
+      { id: 'g3', title: 'Mosque Jali & Mihrab', image: products[2].image },
+      { id: 'g4', title: 'Luxury Bookmatched Slabs', image: products[3].image }
+    ];
+
+    let categories = ['All', 'White Marble', 'Slabs', 'Temple Work', 'Mosque Work'];
+    let activeCategory = 'All';
+    let currentView = 'home';
+    let whatsappNumber = '919900000000';
+    let wishlist = JSON.parse(localStorage.getItem('asis_wishlist') || '[]');
+
+    const titles = {
+      home: "ALI SON'S SISODIYA",
+      products: 'PRODUCTS',
+      gallery: 'GALLERY',
+      enquiry: 'ENQUIRY',
+      wishlist: 'WISHLIST',
+      arrivals: 'NEW ARRIVALS',
+      about: 'ABOUT US',
+      contact: 'CONTACT US',
+      settings: 'SETTINGS'
     };
 
-    window.filterGallery = function(cat, btn) {
-      document.querySelectorAll('#galChips .chip').forEach(c => c.classList.remove('active'));
-      btn.classList.add('active');
-      const list = cat === 'All' ? gallery : gallery.filter(g => g.category === cat);
-      renderGallery(list);
-    };
+    const backViews = new Set(['wishlist', 'arrivals', 'about', 'contact', 'settings']);
 
-    function renderProducts(list) {
-      const grid = document.getElementById('productGrid');
-      if (!list.length) { grid.innerHTML = '<div class="empty">No marble products added yet.</div>'; return; }
-      grid.innerHTML = list.map(p => {
-        const msg = encodeURIComponent(`Hello Ali Son's Sisodiya Marble, I am interested in ${p.name} (₹${p.price || 0}/sq.ft).`);
-        return `
-          <div class="card">
-            <img class="card-img" src="${p.image || 'https://placehold.co/500x350/1c1a16/d4af37?text=' + encodeURIComponent(p.name||'Marble')}" />
-            <div class="card-body">
-              <div class="tag">${p.category || 'Marble'}</div>
-              <div class="card-title">${p.name || ''}</div>
-              <div class="price">₹${Number(p.price || 0).toLocaleString('en-IN')} / sq.ft</div>
-              <div class="desc">${p.sizes ? 'Sizes: ' + p.sizes + '<br>' : ''}${p.description || ''}</div>
-              <a class="wa-btn" target="_blank" href="https://wa.me/${waNumber}?text=${msg}">Enquire on WhatsApp</a>
-            </div>
-          </div>`;
-      }).join('');
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
     }
 
-    function renderGallery(list) {
-      const grid = document.getElementById('galleryGrid');
-      if (!list.length) { grid.innerHTML = '<div class="empty">No project photos uploaded yet.</div>'; return; }
-      grid.innerHTML = list.map(g => `
-        <div class="card">
-          <img class="card-img" src="${g.image || 'https://placehold.co/500x350/1c1a16/d4af37?text=' + encodeURIComponent(g.title||'Project')}" />
-          <div class="card-body" style="padding:12px;">
-            <div class="tag">${g.category || 'Project'}</div>
-            <div class="card-title" style="font-size:14px;">${g.title || ''}</div>
+    function openView(name) {
+      currentView = name;
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      const target = document.getElementById('view-' + name);
+      if (target) target.classList.add('active');
+
+      document.getElementById('topbarTitle').textContent = titles[name] || "ALI SON'S SISODIYA";
+
+      const leftBtn = document.getElementById('leftNavBtn');
+      if (backViews.has(name)) {
+        leftBtn.innerHTML = '<svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>';
+        leftBtn.onclick = () => openView('home');
+      } else {
+        leftBtn.innerHTML = '<svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>';
+        leftBtn.onclick = () => toggleDrawer(true);
+      }
+
+      document.querySelectorAll('.nav-item').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.view === name);
+      });
+
+      if (name === 'wishlist') renderWishlist();
+      if (name === 'products') renderProducts();
+      if (name === 'gallery') renderGallery();
+      if (name === 'arrivals') renderArrivals();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleDrawer(open) {
+      document.getElementById('drawer').classList.toggle('open', open);
+      document.getElementById('drawerBackdrop').classList.toggle('open', open);
+    }
+    function drawerGo(view) { toggleDrawer(false); openView(view); }
+    function filterAndGo(cat) { activeCategory = cat; openView('products'); }
+
+    function updateWishBadge() {
+      const badge = document.getElementById('wishBadge');
+      badge.textContent = wishlist.length;
+      badge.classList.toggle('hidden', wishlist.length === 0);
+    }
+
+    function toggleWishlist(id) {
+      const idx = wishlist.indexOf(id);
+      if (idx > -1) {
+        wishlist.splice(idx, 1);
+        showToast('Removed from wishlist');
+      } else {
+        wishlist.push(id);
+        showToast('Added to wishlist');
+      }
+      localStorage.setItem('asis_wishlist', JSON.stringify(wishlist));
+      updateWishBadge();
+      renderProducts();
+      if (currentView === 'wishlist') renderWishlist();
+    }
+
+    function clearWishlist() {
+      wishlist = [];
+      localStorage.setItem('asis_wishlist', '[]');
+      updateWishBadge();
+      renderProducts();
+      showToast('Wishlist cleared');
+    }
+
+    function renderFeatured() {
+      const item = products.find(p => p.featured) || products[0];
+      if (!item) return;
+      document.getElementById('featuredContainer').innerHTML = `
+        <div class="featured-card" onclick="openView('products')">
+          <img src="${item.image}" alt="${item.name}">
+          <div class="featured-info">
+            <h4>${item.name}</h4>
+            <p>${item.subtitle || item.category}</p>
+            <span class="pill">${item.badge || item.category}</span>
           </div>
-        </div>
+        </div>`;
+    }
+
+    function renderChips() {
+      document.getElementById('categoryChips').innerHTML = categories.map(cat => `
+        <button class="chip ${cat === activeCategory ? 'active' : ''}" onclick="activeCategory='${cat}';renderChips();renderProducts();">${cat}</button>
       `).join('');
     }
 
-    window.submitEnquiry = async function() {
-      const name = document.getElementById('enqName').value.trim();
-      const phone = document.getElementById('enqPhone').value.trim();
-      const item = document.getElementById('enqItem').value.trim();
-      const amount = Number(document.getElementById('enqAmount').value || 0);
-      if (!name || !phone) return alert('Please enter your Name and WhatsApp number.');
-      try {
-        await addDoc(collection(db, 'enquiries'), {
-          name, phone, item: item || 'General Marble Enquiry', amount, status: 'Pending',
-          date: new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' })
-        });
-        document.getElementById('enqName').value = '';
-        document.getElementById('enqPhone').value = '';
-        document.getElementById('enqItem').value = '';
-        document.getElementById('enqAmount').value = '';
-        document.getElementById('enqStatus').style.display = 'block';
-      } catch (e) {
-        alert('Error sending enquiry: ' + e.message);
-      }
-    };
-
-    async function loadStore() {
-      try {
-        const [pSnap, gSnap, bSnap, sSnap] = await Promise.all([
-          getDocs(collection(db, 'products')),
-          getDocs(collection(db, 'gallery')),
-          getDoc(doc(db, 'settings', 'banner')),
-          getDoc(doc(db, 'settings', 'app'))
-        ]);
-        products = pSnap.docs.map(d => ({ id: d.id, ...d.data() })).filter(p => (p.status || 'Active') === 'Active');
-        gallery = gSnap.docs.map(d => ({ id: d.id, ...d.data() }));
-        if (bSnap.exists()) {
-          const b = bSnap.data();
-          if (b.headline) document.getElementById('heroTitle').textContent = b.headline.toUpperCase();
-          if (b.subtext) document.getElementById('heroSub').textContent = b.subtext;
-          if (b.cta) document.getElementById('heroCta').textContent = b.cta;
-          if (b.bg) document.getElementById('heroBanner').style.backgroundImage = `linear-gradient(rgba(0,0,0,0.55),rgba(0,0,0,0.75)), url('${b.bg}')`;
-        }
-        if (sSnap.exists()) {
-          const s = sSnap.data();
-          waNumber = s.whatsapp || '';
-          if (s.maintenance) document.getElementById('maintBanner').style.display = 'block';
-        }
-        renderProducts(products);
-        renderGallery(gallery);
-      } catch (err) {
-        console.error(err);
-        document.getElementById('productGrid').innerHTML = '<div class="empty">Unable to load products right now.</div>';
-        document.getElementById('galleryGrid').innerHTML = '<div class="empty">Unable to load gallery right now.</div>';
-      }
+    function renderProducts() {
+      renderChips();
+      const filtered = activeCategory === 'All' ? products : products.filter(p => p.category === activeCategory);
+      document.getElementById('productGrid').innerHTML = filtered.length ? filtered.map(p => {
+        const saved = wishlist.includes(p.id);
+        return `
+          <div class="product-card">
+            <div class="product-img-wrap">
+              <img src="${p.image}" alt="${p.name}" onclick="openLightbox('${p.image}','${(p.name || '').replace(/'/g, "\\'")}')">
+              <button class="wish-btn ${saved ? 'active' : ''}" onclick="toggleWishlist('${p.id}')" aria-label="Save">
+                <svg width="16" height="16" fill="${saved ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/>
+                </svg>
+              </button>
+            </div>
+            <div class="product-body">
+              <h4>${p.name}</h4>
+              <p>${p.category}</p>
+            </div>
+          </div>`;
+      }).join('') : '<div class="empty-state" style="grid-column:1/-1;">No products in this category yet.</div>';
     }
 
-    loadStore();
+    function renderGallery() {
+      document.getElementById('galleryGrid').innerHTML = galleryItems.map(g => `
+        <div class="gallery-card" onclick="openLightbox('${g.image}','${(g.title || '').replace(/'/g, "\\'")}')">
+          <img src="${g.image}" alt="${g.title || 'Project'}">
+          <span>${g.title || ''}</span>
+        </div>`).join('');
+    }
+
+    function renderWishlist() {
+      const saved = products.filter(p => wishlist.includes(p.id));
+      document.getElementById('wishlistContainer').innerHTML = saved.length ? saved.map(p => `
+        <div class="wish-item">
+          <img src="${p.image}" alt="${p.name}">
+          <div class="wish-item-info">
+            <h4>${p.name}</h4>
+            <p>${p.category}</p>
+          </div>
+          <button class="trash-btn" onclick="toggleWishlist('${p.id}')" aria-label="Remove">
+            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg>
+          </button>
+        </div>`).join('') : '<div class="empty-state">Your wishlist is empty. Tap the heart icon on any product to save it here.</div>';
+    }
+
+    function renderArrivals() {
+      const list = products.filter(p => p.isNew).length ? products.filter(p => p.isNew) : products.slice(0, 2);
+      document.getElementById('arrivalsContainer').innerHTML = list.map(p => `
+        <div class="arrival-card" onclick="openLightbox('${p.image}','${(p.name || '').replace(/'/g, "\\'")}')">
+          <img src="${p.image}" alt="${p.name}">
+          <div class="arrival-card-body">
+            <h4>${p.name}</h4>
+            <p>${p.subtitle || p.category}</p>
+          </div>
+        </div>`).join('');
+    }
+
+    function openLightbox(src, caption) {
+      document.getElementById('lightboxImg').src = src;
+      document.getElementById('lightboxCaption').textContent = caption || '';
+      document.getElementById('lightbox').classList.add('open');
+    }
+    function closeLightbox() { document.getElementById('lightbox').classList.remove('open'); }
+
+    function openWhatsApp() {
+      const name = document.getElementById('enqName').value.trim();
+      const msg = document.getElementById('enqMsg').value.trim();
+      const text = encodeURIComponent(`Assalam Alaikum! I am ${name || 'interested'} in marble from Ali Son's Sisodiya. ${msg}`);
+      window.open(`https://wa.me/${whatsappNumber}?text=${text}`, '_blank');
+    }
+
+    // Synced with admin.html (uses 'item' field, status 'Pending', formatted date)
+    document.getElementById('enquiryForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('enqSubmitBtn');
+      btn.disabled = true;
+      btn.textContent = 'Sending...';
+      try {
+        await db.collection('enquiries').add({
+          name: document.getElementById('enqName').value.trim(),
+          phone: document.getElementById('enqPhone').value.trim(),
+          item: document.getElementById('enqMsg').value.trim(),
+          status: 'Pending',
+          amount: 0,
+          date: new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }),
+          createdAt: firebase.firestore.FieldValue.serverTimestamp()
+        });
+        e.target.reset();
+        showToast('Enquiry sent successfully!');
+      } catch (err) {
+        showToast('Could not send enquiry. Check connection.');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Send Enquiry';
+      }
+    });
+
+    // Live Firestore Sync
+    db.collection('products').onSnapshot(snap => {
+      if (!snap.empty) {
+        products = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        const dynamicCats = [...new Set(products.map(p => p.category).filter(Boolean))];
+        categories = ['All', ...dynamicCats];
+        renderFeatured();
+        renderProducts();
+        renderArrivals();
+      }
+    });
+
+    db.collection('gallery').onSnapshot(snap => {
+      if (!snap.empty) {
+        galleryItems = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        renderGallery();
+      }
+    });
+
+    // Synced with admin.html settings/app
+    db.collection('settings').doc('app').onSnapshot(doc => {
+      if (doc.exists && doc.data().whatsapp) {
+        whatsappNumber = String(doc.data().whatsapp).replace(/\D/g, '');
+      }
+    });
+
+    // Initial Render
+    document.getElementById('leftNavBtn').onclick = () => toggleDrawer(true);
+    updateWishBadge();
+    renderFeatured();
+    renderProducts();
+    renderGallery();
+    renderArrivals();
   </script>
 </body>
 </html>
