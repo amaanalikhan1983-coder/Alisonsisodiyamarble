@@ -16,13 +16,10 @@
       --gold-light: #f3d26b;
       --text: #f5f2ea;
       --muted: #9a9384;
-      --green: #22c55e;
-      --red: #ef4444;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; }
     body { background: var(--bg); color: var(--text); padding-bottom: 84px; min-height: 100vh; }
 
-    /* Top Header */
     .topbar {
       position: sticky; top: 0; z-index: 50;
       background: rgba(11,10,8,0.95); backdrop-filter: blur(8px);
@@ -54,15 +51,11 @@
       padding: 6px 10px; border-radius: 8px; font-size: 11px; font-weight: 600; cursor: pointer;
     }
 
-    /* Container & Views */
     .container { max-width: 960px; margin: 0 auto; padding: 16px; }
     .view { display: none; }
     .view.active { display: block; }
 
-    /* Cards & Grids */
-    .card {
-      background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 16px; margin-bottom: 14px;
-    }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 16px; margin-bottom: 14px; }
     .stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 14px; }
     .stat-card {
       background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 14px;
@@ -71,15 +64,11 @@
     .stat-label { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; }
     .stat-value { font-size: 24px; font-weight: 700; color: var(--gold-light); margin: 6px 0 4px; }
     .stat-sub { font-size: 11px; color: var(--muted); }
-    .stat-icon {
-      width: 30px; height: 30px; border-radius: 8px; background: #231f14; color: var(--gold);
-      display: grid; place-items: center; font-size: 13px;
-    }
+    .stat-icon { width: 30px; height: 30px; border-radius: 8px; background: #231f14; color: var(--gold); display: grid; place-items: center; font-size: 13px; }
 
     .quick-actions { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 12px; }
     @media (min-width: 640px) { .quick-actions { grid-template-columns: repeat(4, 1fr); } }
 
-    /* Products & Gallery */
     .toolbar { display: flex; gap: 10px; align-items: center; justify-content: space-between; margin-bottom: 14px; flex-wrap: wrap; }
     .input, select, textarea {
       width: 100%; background: #0f0e0b; border: 1px solid var(--border); color: var(--text);
@@ -91,146 +80,87 @@
     .grid-3 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
     @media (min-width: 768px) { .grid-3 { grid-template-columns: repeat(3, 1fr); } }
 
-    .prod-card {
-      background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 12px;
-      display: flex; gap: 12px; align-items: flex-start;
-    }
-    .prod-img {
-      width: 72px; height: 72px; border-radius: 10px; object-fit: cover; background: #f3f0e8; flex-shrink: 0;
-    }
-    .badge {
-      font-size: 10px; padding: 3px 8px; border-radius: 999px; font-weight: 700; text-transform: uppercase;
-    }
+    .prod-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 12px; display: flex; gap: 12px; align-items: flex-start; }
+    .prod-img { width: 72px; height: 72px; border-radius: 10px; object-fit: cover; background: #f3f0e8; flex-shrink: 0; }
+    .badge { font-size: 10px; padding: 3px 8px; border-radius: 999px; font-weight: 700; text-transform: uppercase; }
     .badge-active { background: #132a1c; color: #4ade80; }
     .badge-pending { background: #2d2210; color: #f5b942; }
 
-    /* Gallery Cards */
-    .gal-card {
-      background: var(--card-2); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; position: relative;
-    }
+    .gal-card { background: var(--card-2); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; position: relative; }
     .gal-img { width: 100%; height: 150px; object-fit: cover; display: block; background: #222; }
-    .gal-tag {
-      position: absolute; top: 8px; left: 8px; background: rgba(0,0,0,0.75); color: var(--gold);
-      font-size: 10px; padding: 3px 8px; border-radius: 999px; border: 1px solid var(--border);
-    }
+    .gal-tag { position: absolute; top: 8px; left: 8px; background: rgba(0,0,0,0.75); color: var(--gold); font-size: 10px; padding: 3px 8px; border-radius: 999px; border: 1px solid var(--border); }
     .gal-foot { padding: 10px; display: flex; justify-content: space-between; align-items: center; }
 
-    /* Filter Chips */
     .chips { display: flex; gap: 8px; flex-wrap: wrap; }
-    .chip {
-      background: var(--card); border: 1px solid var(--border); color: var(--muted);
-      padding: 6px 14px; border-radius: 999px; font-size: 12px; cursor: pointer;
-    }
+    .chip { background: var(--card); border: 1px solid var(--border); color: var(--muted); padding: 6px 14px; border-radius: 999px; font-size: 12px; cursor: pointer; }
     .chip.active { background: var(--gold); color: #111; border-color: var(--gold); font-weight: 700; }
 
-    /* Enquiries */
-    .wa-btn {
-      background: #1ea952; color: #fff; border: none; padding: 9px 14px; border-radius: 8px;
-      font-size: 12px; font-weight: 600; cursor: pointer; flex: 1; text-align: center; text-decoration: none;
-    }
-
-    /* Banner Preview */
-    .banner-preview {
-      border-radius: 14px; padding: 28px 20px; border: 1px solid var(--border);
-      background-size: cover; background-position: center; background-color: #111; margin-bottom: 14px;
-    }
+    .wa-btn { background: #1ea952; color: #fff; border: none; padding: 9px 14px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; flex: 1; text-align: center; text-decoration: none; }
+    .banner-preview { border-radius: 14px; padding: 28px 20px; border: 1px solid var(--border); background-size: cover; background-position: center; background-color: #111; margin-bottom: 14px; }
     .banner-preview h2 { font-family: 'Cinzel', serif; font-size: 20px; color: #fff; margin-bottom: 6px; }
 
-    /* Toggle Switch */
-    .setting-row {
-      display: flex; justify-content: space-between; align-items: center;
-      padding: 12px 0; border-bottom: 1px solid var(--border);
-    }
+    .setting-row { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--border); }
     .setting-row:last-child { border-bottom: none; }
     .switch { position: relative; display: inline-block; width: 42px; height: 24px; }
     .switch input { opacity: 0; width: 0; height: 0; }
-    .slider {
-      position: absolute; cursor: pointer; inset: 0; background: #2c2922; border-radius: 24px; transition: .2s;
-    }
-    .slider:before {
-      position: absolute; content: ""; height: 18px; width: 18px; left: 3px; bottom: 3px;
-      background: #fff; border-radius: 50%; transition: .2s;
-    }
+    .slider { position: absolute; cursor: pointer; inset: 0; background: #2c2922; border-radius: 24px; transition: .2s; }
+    .slider:before { position: absolute; content: ""; height: 18px; width: 18px; left: 3px; bottom: 3px; background: #fff; border-radius: 50%; transition: .2s; }
     input:checked + .slider { background: var(--gold); }
     input:checked + .slider:before { transform: translateX(18px); background: #111; }
 
-    /* Form Labels */
     label.lbl { display: block; font-size: 11px; color: var(--muted); margin: 10px 0 5px; }
 
-    /* Bottom Nav */
     .bottom-nav {
       position: fixed; bottom: 0; left: 0; right: 0; z-index: 60;
       background: #0f0e0b; border-top: 1px solid var(--border);
       display: grid; grid-template-columns: repeat(5, 1fr); padding: 8px 4px;
     }
-    .nav-item {
-      background: none; border: none; color: var(--muted); font-size: 10px;
-      display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: pointer;
-    }
+    .nav-item { background: none; border: none; color: var(--muted); font-size: 10px; display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: pointer; }
     .nav-item.active { color: var(--gold); font-weight: 700; }
     .nav-item span.ico { font-size: 16px; }
 
     .toast {
       position: fixed; top: 70px; right: 16px; background: #1f1c14; border: 1px solid var(--gold);
-      color: var(--gold-light); padding: 10px 16px; border-radius: 10px; font-size: 12px;
-      display: none; z-index: 100;
+      color: var(--gold-light); padding: 10px 16px; border-radius: 10px; font-size: 12px; display: none; z-index: 100;
     }
   </style>
 </head>
 <body>
 
-  <!-- Top Header -->
   <header class="topbar">
     <div class="topbar-left">
-      <button class="icon-btn" onclick="switchTab('home')">☰</button>
+      <button type="button" class="icon-btn" onclick="switchTab('home')">☰</button>
       <div>
         <div class="page-title" id="headerTitle">DASHBOARD OVERVIEW</div>
         <div class="page-sub">Ali Son's Sisodiya Marble • Control Center</div>
       </div>
     </div>
     <div class="topbar-right">
-      <button class="icon-btn" onclick="switchTab('settings')">⚙</button>
-      <button class="btn-gold" onclick="openAddProduct()">+ Add Product</button>
+      <button type="button" class="icon-btn" onclick="switchTab('settings')">⚙</button>
+      <button type="button" class="btn-gold" onclick="openAddProduct()">+ Add Product</button>
     </div>
   </header>
 
   <div class="toast" id="toast">Saved!</div>
 
   <main class="container">
-
-    <!-- 1. DASHBOARD HOME -->
+    <!-- 1. DASHBOARD -->
     <section id="view-home" class="view active">
       <div class="stats-grid">
         <div class="stat-card">
-          <div>
-            <div class="stat-label">Total Products</div>
-            <div class="stat-value" id="statProducts">0</div>
-            <div class="stat-sub">Active Marble Catalogue</div>
-          </div>
+          <div><div class="stat-label">Total Products</div><div class="stat-value" id="statProducts">0</div><div class="stat-sub">Active Marble Catalogue</div></div>
           <div class="stat-icon">◆</div>
         </div>
         <div class="stat-card">
-          <div>
-            <div class="stat-label">Active Enquiries</div>
-            <div class="stat-value" id="statEnquiries">0</div>
-            <div class="stat-sub">Pending Client Replies</div>
-          </div>
+          <div><div class="stat-label">Active Enquiries</div><div class="stat-value" id="statEnquiries">0</div><div class="stat-sub">Pending Client Replies</div></div>
           <div class="stat-icon">💬</div>
         </div>
         <div class="stat-card">
-          <div>
-            <div class="stat-label">Gallery Projects</div>
-            <div class="stat-value" id="statGallery">0</div>
-            <div class="stat-sub">Temples, Mosques & Inlay</div>
-          </div>
+          <div><div class="stat-label">Gallery Projects</div><div class="stat-value" id="statGallery">0</div><div class="stat-sub">Temples, Mosques & Inlay</div></div>
           <div class="stat-icon">🖼</div>
         </div>
         <div class="stat-card">
-          <div>
-            <div class="stat-label">Revenue & Quotes</div>
-            <div class="stat-value" id="statQuotes">₹0</div>
-            <div class="stat-sub">Total Quoted Value</div>
-          </div>
+          <div><div class="stat-label">Revenue & Quotes</div><div class="stat-value" id="statQuotes">₹0</div><div class="stat-sub">Total Quoted Value</div></div>
           <div class="stat-icon">₹</div>
         </div>
       </div>
@@ -249,19 +179,19 @@
       <div class="card">
         <div style="font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:0.6px;">Quick Admin Actions</div>
         <div class="quick-actions">
-          <button class="btn-gold" onclick="openAddProduct()">+ Add Product</button>
-          <button class="btn-outline" onclick="switchTab('enquiries')">Review Enquiries</button>
-          <button class="btn-outline" onclick="switchTab('banners')">Update Banners</button>
-          <button class="btn-outline" onclick="switchTab('gallery')">Manage Gallery</button>
+          <button type="button" class="btn-gold" onclick="openAddProduct()">+ Add Product</button>
+          <button type="button" class="btn-outline" onclick="switchTab('enquiries')">Review Enquiries</button>
+          <button type="button" class="btn-outline" onclick="switchTab('banners')">Update Banners</button>
+          <button type="button" class="btn-outline" onclick="switchTab('gallery')">Manage Gallery</button>
         </div>
       </div>
     </section>
 
-    <!-- 2. MANAGE PRODUCTS -->
+    <!-- 2. PRODUCTS -->
     <section id="view-products" class="view">
       <div class="toolbar">
         <input class="input" id="productSearch" placeholder="Search marble products..." style="max-width:320px;" oninput="renderProducts()" />
-        <button class="btn-gold" onclick="openAddProduct()">+ Add New Product</button>
+        <button type="button" class="btn-gold" onclick="openAddProduct()">+ Add New Product</button>
       </div>
       <div class="grid-2" id="productsList"></div>
     </section>
@@ -271,9 +201,8 @@
       <div class="card">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
           <div style="font-size:14px;font-weight:700;" id="formTitle">ADD NEW PRODUCT</div>
-          <button class="btn-outline" onclick="switchTab('products')">← Back to List</button>
+          <button type="button" class="btn-outline" onclick="switchTab('products')">← Back to List</button>
         </div>
-
         <input type="hidden" id="editProdId" />
         <div style="display:flex;gap:12px;align-items:center;margin-bottom:12px;flex-wrap:wrap;">
           <img id="prodImgPreview" src="https://placehold.co/300x300/F3F0E8/222222?text=Marble+Preview" class="prod-img" style="width:90px;height:90px;" />
@@ -283,95 +212,68 @@
             <input type="text" id="prodImgUrl" class="input" placeholder="Or paste image URL..." style="margin-top:8px;" oninput="document.getElementById('prodImgPreview').src = this.value || 'https://placehold.co/300x300/F3F0E8/222222?text=Marble'" />
           </div>
         </div>
-
         <div class="grid-2">
-          <div>
-            <label class="lbl">Product Name</label>
-            <input id="prodName" class="input" placeholder="e.g., Makrana Albeta White" />
-          </div>
+          <div><label class="lbl">Product Name</label><input id="prodName" class="input" placeholder="e.g., Makrana Albeta White" /></div>
           <div>
             <label class="lbl">Category</label>
             <select id="prodCategory">
-              <option>Premium Marble</option>
-              <option>Albeta Marble</option>
-              <option>Dungri Marble</option>
-              <option>Kumari Marble</option>
-              <option>Italian Marble</option>
-              <option>Temple & Inlay</option>
+              <option>Premium Marble</option><option>Albeta Marble</option><option>Dungri Marble</option>
+              <option>Kumari Marble</option><option>Italian Marble</option><option>Temple & Inlay</option>
             </select>
           </div>
         </div>
-
         <div class="grid-2">
-          <div>
-            <label class="lbl">Available Sizes</label>
-            <input id="prodSizes" class="input" value="Slab, Tile, Block, Custom" />
-          </div>
-          <div>
-            <label class="lbl">Price (₹ / sq.ft)</label>
-            <input id="prodPrice" type="number" class="input" placeholder="350" />
-          </div>
+          <div><label class="lbl">Available Sizes</label><input id="prodSizes" class="input" value="Slab, Tile, Block, Custom" /></div>
+          <div><label class="lbl">Price (₹ / sq.ft)</label><input id="prodPrice" type="number" class="input" placeholder="350" /></div>
         </div>
-
         <label class="lbl">Description</label>
         <textarea id="prodDesc" rows="3" placeholder="Detailed marble quality, finish and recommended applications..."></textarea>
-
         <label class="lbl">Status</label>
-        <select id="prodStatus">
-          <option value="Active">Active</option>
-          <option value="Inactive">Inactive</option>
-        </select>
-
+        <select id="prodStatus"><option value="Active">Active</option><option value="Inactive">Inactive</option></select>
         <div style="display:flex;gap:10px;margin-top:16px;">
-          <button class="btn-gold" style="flex:1;padding:12px;" onclick="saveProduct()">SAVE PRODUCT</button>
-          <button class="btn-outline" onclick="switchTab('products')">Cancel</button>
+          <button type="button" class="btn-gold" style="flex:1;padding:12px;" onclick="saveProduct()">SAVE PRODUCT</button>
+          <button type="button" class="btn-outline" onclick="switchTab('products')">Cancel</button>
         </div>
       </div>
     </section>
 
-    <!-- 4. ENQUIRIES & QUOTES -->
+    <!-- 4. ENQUIRIES -->
     <section id="view-enquiries" class="view">
       <div class="toolbar">
         <div style="font-size:12px;color:var(--muted);">Respond instantly via WhatsApp or track quotation status.</div>
-        <button class="btn-gold" onclick="addQuotationPrompt()">+ Add Quotation</button>
+        <button type="button" class="btn-gold" onclick="addQuotationPrompt()">+ Add Quotation</button>
       </div>
       <div class="grid-2" id="enquiriesList"></div>
     </section>
 
-    <!-- 5. GALLERY & PROJECTS -->
+    <!-- 5. GALLERY -->
     <section id="view-gallery" class="view">
       <div class="toolbar">
         <div class="chips" id="galleryChips">
-          <button class="chip active" onclick="filterGallery('All', this)">All</button>
-          <button class="chip" onclick="filterGallery('Temples', this)">Temples</button>
-          <button class="chip" onclick="filterGallery('Mosques', this)">Mosques</button>
-          <button class="chip" onclick="filterGallery('Inlay', this)">Inlay</button>
+          <button type="button" class="chip active" onclick="filterGallery('All', this)">All</button>
+          <button type="button" class="chip" onclick="filterGallery('Temples', this)">Temples</button>
+          <button type="button" class="chip" onclick="filterGallery('Mosques', this)">Mosques</button>
+          <button type="button" class="chip" onclick="filterGallery('Inlay', this)">Inlay</button>
         </div>
-        <button class="btn-gold" onclick="document.getElementById('galleryUploadModal').style.display='block'">☁ Upload Photo</button>
+        <button type="button" class="btn-gold" onclick="document.getElementById('galleryUploadModal').style.display='block'">☁ Upload Photo</button>
       </div>
-
       <div id="galleryUploadModal" class="card" style="display:none;">
         <div style="font-size:13px;font-weight:700;margin-bottom:8px;">Upload Project Photo</div>
         <div class="grid-2">
           <input id="galTitle" class="input" placeholder="Project title (e.g., Jain Temple Carving)" />
-          <select id="galCategory">
-            <option>Temples</option>
-            <option>Mosques</option>
-            <option>Inlay</option>
-          </select>
+          <select id="galCategory"><option>Temples</option><option>Mosques</option><option>Inlay</option></select>
         </div>
         <input type="file" accept="image/*" class="input" style="margin-top:8px;padding:7px;" onchange="handleFileToBase64(this, 'galImgUrl')" />
         <input id="galImgUrl" class="input" placeholder="Or paste image URL..." style="margin-top:8px;" />
         <div style="display:flex;gap:8px;margin-top:10px;">
-          <button class="btn-gold" onclick="saveGalleryItem()">Save to Gallery</button>
-          <button class="btn-outline" onclick="document.getElementById('galleryUploadModal').style.display='none'">Cancel</button>
+          <button type="button" class="btn-gold" onclick="saveGalleryItem()">Save to Gallery</button>
+          <button type="button" class="btn-outline" onclick="document.getElementById('galleryUploadModal').style.display='none'">Cancel</button>
         </div>
       </div>
-
       <div class="grid-3" id="galleryList"></div>
     </section>
 
-    <!-- 6. HOME BANNERS & OFFERS -->
+    <!-- 6. BANNERS -->
     <section id="view-banners" class="view">
       <div class="card">
         <div style="font-size:10px;color:var(--gold);letter-spacing:0.6px;margin-bottom:8px;">LIVE BANNER PREVIEW</div>
@@ -380,27 +282,20 @@
           <p style="font-size:12px;color:#ddd;margin-bottom:14px;" id="prevSubtext">For Luxury Interiors</p>
           <span class="btn-gold" id="prevCta">Explore Collection</span>
         </div>
-
         <label class="lbl">Headline</label>
         <input id="banHeadline" class="input" value="Premium Marble for Your Dream Spaces" oninput="updateBannerPreview()" />
         <div class="grid-2">
-          <div>
-            <label class="lbl">Subtext</label>
-            <input id="banSubtext" class="input" value="For Luxury Interiors" oninput="updateBannerPreview()" />
-          </div>
-          <div>
-            <label class="lbl">CTA Button Text</label>
-            <input id="banCta" class="input" value="Explore Collection" oninput="updateBannerPreview()" />
-          </div>
+          <div><label class="lbl">Subtext</label><input id="banSubtext" class="input" value="For Luxury Interiors" oninput="updateBannerPreview()" /></div>
+          <div><label class="lbl">CTA Button Text</label><input id="banCta" class="input" value="Explore Collection" oninput="updateBannerPreview()" /></div>
         </div>
         <label class="lbl">Background Image URL (or upload)</label>
         <input type="file" accept="image/*" class="input" style="padding:7px;margin-bottom:8px;" onchange="handleFileToBase64(this, 'banBg', null, updateBannerPreview)" />
         <input id="banBg" class="input" placeholder="https://..." oninput="updateBannerPreview()" />
-        <button class="btn-gold" style="width:100%;padding:12px;margin-top:14px;" onclick="saveBanner()">UPDATE BANNER</button>
+        <button type="button" class="btn-gold" style="width:100%;padding:12px;margin-top:14px;" onclick="saveBanner()">UPDATE BANNER</button>
       </div>
     </section>
 
-    <!-- 7. APP SETTINGS & ADMIN -->
+    <!-- 7. SETTINGS -->
     <section id="view-settings" class="view">
       <div class="card" style="display:flex;align-items:center;gap:14px;">
         <div style="width:46px;height:46px;border-radius:50%;border:2px solid var(--gold);display:grid;place-items:center;font-weight:700;color:var(--gold);">AS</div>
@@ -409,18 +304,346 @@
           <div style="font-size:11px;color:var(--muted);">admin@sisodiyamarble.com • Managing Director</div>
         </div>
       </div>
-
       <div class="card">
         <div class="setting-row">
-          <div>
-            <div style="font-size:13px;font-weight:600;">System Notifications</div>
-            <div style="font-size:11px;color:var(--muted);">Show toast alerts for edits and enquiries</div>
-          </div>
+          <div><div style="font-size:13px;font-weight:600;">System Notifications</div><div style="font-size:11px;color:var(--muted);">Show toast alerts for edits and enquiries</div></div>
           <label class="switch"><input type="checkbox" id="optNotify" checked><span class="slider"></span></label>
         </div>
         <div class="setting-row">
-          <div>
-            <div style="font-size:13px;font-weight:600;">App Maintenance Mode</div>
-            <div style="font-size:11px;color:var(--muted);">Pause public storefront when updating</div>
+          <div><div style="font-size:13px;font-weight:600;">App Maintenance Mode</div><div style="font-size:11px;color:var(--muted);">Pause public storefront when updating</div></div>
+          <label class="switch"><input type="checkbox" id="optMaint"><span class="slider"></span></label>
+        </div>
+        <label class="lbl">Business WhatsApp Number (with 91)</label>
+        <input id="optWhatsapp" class="input" placeholder="9198XXXXXXXX" />
+        <button type="button" class="btn-gold" style="margin-top:10px;width:100%;" onclick="saveSettings()">Save Settings</button>
+      </div>
+      <div class="card"><button type="button" class="btn-outline" style="width:100%;" onclick="exportBackup()">⬇ Backup Database (JSON)</button></div>
+      <div class="card">
+        <div style="font-size:11px;color:var(--gold);margin-bottom:8px;">RECENT AUDIT LOGS</div>
+        <div id="auditLogs" style="font-size:12px;color:var(--muted);line-height:1.8;"></div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav">
+    <button type="button" class="nav-item active" data-tab="home" onclick="switchTab('home')"><span class="ico">◔</span>Home</button>
+    <button type="button" class="nav-item" data-tab="products" onclick="switchTab('products')"><span class="ico">◆</span>Products</button>
+    <button type="button" class="nav-item" data-tab="enquiries" onclick="switchTab('enquiries')"><span class="ico">💬</span>Enquiries</button>
+    <button type="button" class="nav-item" data-tab="gallery" onclick="switchTab('gallery')"><span class="ico">🖼</span>Gallery</button>
+    <button type="button" class="nav-item" data-tab="settings" onclick="switchTab('settings')"><span class="ico">⚙</span>Settings</button>
+  </nav>
+
+  <!-- 1. Normal UI Script (Never blocked by Firebase!) -->
+  <script>
+    window.allProducts = [];
+    window.allEnquiries = [];
+    window.allGallery = [];
+    window.currentGalFilter = 'All';
+
+    function switchTab(tab) {
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      const target = document.getElementById('view-' + tab);
+      if (target) target.classList.add('active');
+      document.querySelectorAll('.nav-item').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+      const titles = {
+        home: 'DASHBOARD OVERVIEW', products: 'MANAGE PRODUCTS', 'product-form': 'ADD / EDIT PRODUCT',
+        enquiries: 'ENQUIRIES & QUOTES', gallery: 'GALLERY & PROJECTS', banners: 'HOME BANNERS & OFFERS', settings: 'APP SETTINGS & ADMIN'
+      };
+      document.getElementById('headerTitle').textContent = titles[tab] || 'CONTROL CENTER';
+    }
+
+    function openAddProduct() {
+      document.getElementById('formTitle').textContent = 'ADD NEW PRODUCT';
+      document.getElementById('editProdId').value = '';
+      document.getElementById('prodName').value = '';
+      document.getElementById('prodPrice').value = '';
+      document.getElementById('prodSizes').value = 'Slab, Tile, Block, Custom';
+      document.getElementById('prodDesc').value = '';
+      document.getElementById('prodImgUrl').value = '';
+      document.getElementById('prodImgPreview').src = 'https://placehold.co/300x300/F3F0E8/222222?text=Marble+Preview';
+      switchTab('product-form');
+    }
+
+    function showToast(msg) {
+      const box = document.getElementById('auditLogs');
+      const time = new Date().toLocaleTimeString('en-IN', { hour12: false });
+      box.innerHTML = `<div><span style="color:var(--gold)">${time}</span> &nbsp; ${msg}</div>` + box.innerHTML;
+      if (!document.getElementById('optNotify').checked) return;
+      const t = document.getElementById('toast');
+      t.textContent = msg; t.style.display = 'block';
+      setTimeout(() => t.style.display = 'none', 2500);
+    }
+
+    function handleFileToBase64(input, targetId, previewId, cb) {
+      const file = input.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          const max = 800; let w = img.width, h = img.height;
+          if (w > max) { h = h * (max / w); w = max; }
+          canvas.width = w; canvas.height = h;
+          canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+          const dataUrl = canvas.toDataURL('image/jpeg', 0.72);
+          document.getElementById(targetId).value = dataUrl;
+          if (previewId) document.getElementById(previewId).src = dataUrl;
+          if (cb) cb();
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function updateBannerPreview() {
+      document.getElementById('prevHeadline').textContent = (document.getElementById('banHeadline').value || '').toUpperCase();
+      document.getElementById('prevSubtext').textContent = document.getElementById('banSubtext').value || '';
+      document.getElementById('prevCta').textContent = document.getElementById('banCta').value || 'Explore Collection';
+      const bg = document.getElementById('banBg').value.trim();
+      document.getElementById('bannerPreviewBox').style.backgroundImage = bg ? `linear-gradient(rgba(0,0,0,0.55),rgba(0,0,0,0.55)), url('${bg}')` : 'none';
+    }
+
+    function filterGallery(cat, btn) {
+      window.currentGalFilter = cat;
+      document.querySelectorAll('#galleryChips .chip').forEach(c => c.classList.remove('active'));
+      btn.classList.add('active');
+      if (window.renderGallery) window.renderGallery();
+    }
+
+    function exportBackup() {
+      const data = { products: window.allProducts, enquiries: window.allEnquiries, gallery: window.allGallery, exportedAt: new Date().toISOString() };
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'alisonssisodiya-backup.json'; a.click();
+    }
+
+    // Draw Chart safely
+    try {
+      if (typeof Chart !== 'undefined') {
+        new Chart(document.getElementById('analyticsChart'), {
+          type: 'bar',
+          data: {
+            labels: ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],
+            datasets: [
+              { label: 'Sales (₹ Lakhs)', data: [12,18,14,22,28,24,30,35,42,32,38,48], backgroundColor: '#d4af37', borderRadius: 4 },
+              { type: 'line', label: 'Enquiries', data: [18,25,21,30,35,31,40,44,52,46,50,58], borderColor: '#f5f2ea', tension: 0.4 }
+            ]
+          },
+          options: {
+            responsive: true,
+            plugins: { legend: { labels: { color: '#9a9384', font: { size: 10 } } } },
+            scales: {
+              x: { ticks: { color: '#9a9384', font: { size: 9 } }, grid: { display: false } },
+              y: { ticks: { color: '#9a9384', font: { size: 9 } }, grid: { color: '#242018' } }
+            }
+          }
+        });
+      }
+    } catch (e) { console.error('Chart err:', e); }
+  </script>
+
+  <!-- 2. Firebase Data Script -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getFirestore, collection, doc, getDocs, getDoc, addDoc, setDoc, updateDoc, deleteDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBplGKqumGHjj3BIx6NDJPwISsVDNrI4GA",
+      authDomain: "alisonssisodiyamarble.firebaseapp.com",
+      projectId: "alisonssisodiyamarble",
+      storageBucket: "alisonssisodiyamarble.firebasestorage.app",
+      messagingSenderId: "1057582634929",
+      appId: "1:1057582634929:web:96cbe3d374ae7f618f0f90",
+      measurementId: "G-W5BKDE3XCE"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    function updateStats() {
+      document.getElementById('statProducts').textContent = window.allProducts.length;
+      document.getElementById('statEnquiries').textContent = window.allEnquiries.filter(e => (e.status || 'Pending') === 'Pending').length;
+      document.getElementById('statGallery').textContent = window.allGallery.length;
+      const total = window.allEnquiries.reduce((s, e) => s + Number(e.amount || 0), 0);
+      document.getElementById('statQuotes').textContent = total >= 100000 ? '₹' + (total/100000).toFixed(2) + 'L' : '₹' + total.toLocaleString('en-IN');
+    }
+
+    window.renderProducts = function() {
+      const q = (document.getElementById('productSearch').value || '').toLowerCase();
+      const list = window.allProducts.filter(p => (p.name || '').toLowerCase().includes(q) || (p.category || '').toLowerCase().includes(q));
+      document.getElementById('productsList').innerHTML = list.length ? list.map(p => `
+        <div class="prod-card">
+          <img src="${p.image || 'https://placehold.co/200x200/F3F0E8/222?text=Marble'}" class="prod-img" />
+          <div style="flex:1;">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <strong style="font-size:13px;">${p.name}</strong>
+              <span class="badge badge-active">${p.status || 'Active'}</span>
+            </div>
+            <div style="font-size:11px;color:var(--gold);margin:4px 0;">₹${p.price || 0} / sq.ft • ${p.category || ''}</div>
+            <div style="font-size:11px;color:var(--muted);margin-bottom:8px;">${p.sizes || ''}</div>
+            <div style="display:flex;gap:8px;">
+              <button type="button" class="btn-edit" onclick="editProduct('${p.id}')">Edit</button>
+              <button type="button" class="btn-danger" onclick="deleteProduct('${p.id}')">Delete</button>
+            </div>
           </div>
-          <label class="switc
+        </div>
+      `).join('') : `<div class="card" style="color:var(--muted);">No products yet. Tap "+ Add Product" to start.</div>`;
+    };
+
+    window.editProduct = function(id) {
+      const p = window.allProducts.find(x => x.id === id); if (!p) return;
+      document.getElementById('formTitle').textContent = 'EDIT PRODUCT';
+      document.getElementById('editProdId').value = id;
+      document.getElementById('prodName').value = p.name || '';
+      document.getElementById('prodCategory').value = p.category || 'Premium Marble';
+      document.getElementById('prodSizes').value = p.sizes || '';
+      document.getElementById('prodPrice').value = p.price || '';
+      document.getElementById('prodDesc').value = p.description || '';
+      document.getElementById('prodStatus').value = p.status || 'Active';
+      document.getElementById('prodImgUrl').value = p.image || '';
+      document.getElementById('prodImgPreview').src = p.image || 'https://placehold.co/300x300/F3F0E8/222222?text=Marble+Preview';
+      switchTab('product-form');
+    };
+
+    window.saveProduct = async function() {
+      try {
+        const id = document.getElementById('editProdId').value;
+        const data = {
+          name: document.getElementById('prodName').value.trim(),
+          category: document.getElementById('prodCategory').value,
+          sizes: document.getElementById('prodSizes').value.trim(),
+          price: Number(document.getElementById('prodPrice').value || 0),
+          description: document.getElementById('prodDesc').value.trim(),
+          status: document.getElementById('prodStatus').value,
+          image: document.getElementById('prodImgUrl').value.trim(),
+          updatedAt: serverTimestamp()
+        };
+        if (!data.name) return alert('Product name required');
+        if (id) { await updateDoc(doc(db, 'products', id), data); showToast('Product updated!'); }
+        else { await addDoc(collection(db, 'products'), data); showToast('Product added!'); }
+        await loadAll(); switchTab('products');
+      } catch (e) { alert('Save error: ' + e.message); }
+    };
+
+    window.deleteProduct = async function(id) {
+      if (!confirm('Delete this product?')) return;
+      await deleteDoc(doc(db, 'products', id)); showToast('Product deleted.'); await loadAll();
+    };
+
+    window.renderEnquiries = function() {
+      document.getElementById('enquiriesList').innerHTML = window.allEnquiries.length ? window.allEnquiries.map(e => `
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <strong style="font-size:13px;">${(e.name || 'CLIENT').toUpperCase()}</strong>
+            <span class="badge ${e.status === 'Done' ? 'badge-active' : 'badge-pending'}">${e.status || 'Pending'}</span>
+          </div>
+          <div style="font-size:12px;color:var(--text);margin:6px 0;">${e.item || ''}</div>
+          <div style="font-size:11px;color:var(--muted);margin-bottom:12px;">${e.date || ''} • Est: ₹${Number(e.amount || 0).toLocaleString('en-IN')}</div>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <a class="wa-btn" target="_blank" href="https://wa.me/${e.phone || ''}?text=${encodeURIComponent('Hello ' + (e.name||'') + ', regarding your enquiry for ' + (e.item||'') + ' at Ali Son\'s Sisodiya Marble.')}">WhatsApp Reply</a>
+            <button type="button" class="btn-outline" onclick="toggleEnquiry('${e.id}', '${e.status || 'Pending'}')">${e.status === 'Done' ? 'Reopen' : 'Mark Done'}</button>
+          </div>
+        </div>
+      `).join('') : `<div class="card" style="color:var(--muted);">No enquiries yet.</div>`;
+    };
+
+    window.addQuotationPrompt = async function() {
+      const name = prompt('Client Name:'); if (!name) return;
+      const phone = prompt('WhatsApp Number (with 91):') || '';
+      const item = prompt('Marble / Work Details:') || '';
+      const amount = Number(prompt('Estimated Value (₹):') || 0);
+      await addDoc(collection(db, 'enquiries'), {
+        name, phone, item, amount, status: 'Pending',
+        date: new Date().toLocaleDateString('en-GB', { day:'2-digit', month:'short', year:'numeric' })
+      });
+      showToast('Quotation added!'); await loadAll();
+    };
+
+    window.toggleEnquiry = async function(id, status) {
+      await updateDoc(doc(db, 'enquiries', id), { status: status === 'Done' ? 'Pending' : 'Done' });
+      showToast('Enquiry status updated.'); await loadAll();
+    };
+
+    window.renderGallery = function() {
+      const list = window.currentGalFilter === 'All' ? window.allGallery : window.allGallery.filter(g => g.category === window.currentGalFilter);
+      document.getElementById('galleryList').innerHTML = list.length ? list.map(g => `
+        <div class="gal-card">
+          <span class="gal-tag">${g.category || 'Project'}</span>
+          <img src="${g.image || 'https://placehold.co/400x300/1c1a16/d4af37?text=' + encodeURIComponent(g.title||'Project')}" class="gal-img" />
+          <div class="gal-foot"><span style="font-size:12px;">${g.title || ''}</span><button type="button" class="btn-danger" onclick="deleteGallery('${g.id}')">🗑</button></div>
+        </div>
+      `).join('') : `<div class="card" style="color:var(--muted);">No gallery photos yet.</div>`;
+    };
+
+    window.saveGalleryItem = async function() {
+      const title = document.getElementById('galTitle').value.trim();
+      const category = document.getElementById('galCategory').value;
+      const image = document.getElementById('galImgUrl').value.trim();
+      if (!title) return alert('Title required');
+      await addDoc(collection(db, 'gallery'), { title, category, image });
+      document.getElementById('galTitle').value = '';
+      document.getElementById('galImgUrl').value = '';
+      document.getElementById('galleryUploadModal').style.display = 'none';
+      showToast('Photo uploaded to gallery!'); await loadAll();
+    };
+
+    window.deleteGallery = async function(id) {
+      if (!confirm('Delete this photo?')) return;
+      await deleteDoc(doc(db, 'gallery', id)); showToast('Gallery photo deleted.'); await loadAll();
+    };
+
+    window.saveBanner = async function() {
+      await setDoc(doc(db, 'settings', 'banner'), {
+        headline: document.getElementById('banHeadline').value.trim(),
+        subtext: document.getElementById('banSubtext').value.trim(),
+        cta: document.getElementById('banCta').value.trim(),
+        bg: document.getElementById('banBg').value.trim()
+      });
+      showToast('Banner updated live!');
+    };
+
+    window.saveSettings = async function() {
+      await setDoc(doc(db, 'settings', 'app'), {
+        maintenance: document.getElementById('optMaint').checked,
+        whatsapp: document.getElementById('optWhatsapp').value.trim()
+      });
+      showToast('Settings saved!');
+    };
+
+    async function loadAll() {
+      try {
+        const [pSnap, eSnap, gSnap, bSnap, sSnap] = await Promise.all([
+          getDocs(collection(db, 'products')),
+          getDocs(collection(db, 'enquiries')),
+          getDocs(collection(db, 'gallery')),
+          getDoc(doc(db, 'settings', 'banner')),
+          getDoc(doc(db, 'settings', 'app'))
+        ]);
+        window.allProducts = pSnap.docs.map(d => ({ id: d.id, ...d.data() }));
+        window.allEnquiries = eSnap.docs.map(d => ({ id: d.id, ...d.data() }));
+        window.allGallery = gSnap.docs.map(d => ({ id: d.id, ...d.data() }));
+        if (bSnap.exists()) {
+          const b = bSnap.data();
+          document.getElementById('banHeadline').value = b.headline || '';
+          document.getElementById('banSubtext').value = b.subtext || '';
+          document.getElementById('banCta').value = b.cta || 'Explore Collection';
+          document.getElementById('banBg').value = b.bg || '';
+          updateBannerPreview();
+        }
+        if (sSnap.exists()) {
+          const s = sSnap.data();
+          document.getElementById('optMaint').checked = !!s.maintenance;
+          document.getElementById('optWhatsapp').value = s.whatsapp || '';
+        }
+        window.renderProducts(); window.renderEnquiries(); window.renderGallery(); updateStats();
+        showToast('Synced with Firebase!');
+      } catch (err) {
+        console.error('Load err:', err);
+        showToast('Firebase error: ' + err.message);
+      }
+    }
+
+    loadAll();
+  </script>
+</body>
+</html>
