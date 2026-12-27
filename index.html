@@ -3,817 +3,321 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>ALI SON'S SISODIYA — Luxury in Every Marble</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <title>Ali Son's Sisodiya Marble — Makrana</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
+  <!-- Phosphor Icons -->
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#0B0B0B',
+            surface: '#161616',
+            gold: '#D4AF37',
+            goldLight: '#E8C967',
+            goldDark: '#C59B27',
+            paper: '#F8F6F1',
+            stone: '#E5E7EB',
+            muted: '#6B7280',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            serif: ['Playfair Display', 'Georgia', 'serif'],
+          },
+        },
+      },
+    };
+  </script>
+
   <style>
-    :root {
-      --bg-dark: #0e0d0a;
-      --bg-drawer: #100f0c;
-      --bg-cream: #f8f7f3;
-      --card: #ffffff;
-      --gold: #cfa334;
-      --gold-soft: #f5ebd1;
-      --text-dark: #1c1a16;
-      --text-muted: #6f6a60;
-      --border: #e9e5da;
-      --radius: 16px;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
     body {
-      font-family: 'Inter', sans-serif;
-      background: #14120d;
-      color: var(--text-dark);
-      min-height: 100vh;
-      display: flex;
-      justify-content: center;
+      background-color: #070707;
+      background-image:
+        radial-gradient(circle at 18% 22%, rgba(212, 175, 55, 0.12), transparent 38%),
+        radial-gradient(circle at 82% 78%, rgba(212, 175, 55, 0.08), transparent 42%);
+      color: #F8F6F1;
+      font-family: 'Inter', system-ui, sans-serif;
     }
 
-    .app-shell {
-      width: 100%;
-      max-width: 480px;
-      min-height: 100vh;
-      background: var(--bg-cream);
-      display: flex;
-      flex-direction: column;
-      position: relative;
-      overflow-x: hidden;
-      box-shadow: 0 0 40px rgba(0,0,0,0.45);
+    .gold-gradient { background: linear-gradient(135deg, #E8C967 0%, #D4AF37 50%, #C59B27 100%); }
+    .gold-text {
+      background: linear-gradient(135deg, #E8C967 0%, #D4AF37 55%, #C59B27 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
 
-    /* Header */
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      background: var(--bg-dark);
-      color: var(--gold);
-      height: 58px;
-      padding: 0 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border-bottom: 1px solid rgba(207,163,52,0.18);
+    /* Desktop-only titanium frame; full screen on mobile */
+    @media (min-width: 640px) {
+      .titanium-frame {
+        border-radius: 46px;
+        height: 820px;
+        max-height: 93vh;
+        max-width: 392px;
+        box-shadow:
+          0 0 0 2px #3b3b3b,
+          0 0 0 8px #181818,
+          0 0 0 10px rgba(212, 175, 55, 0.35),
+          0 40px 90px rgba(0, 0, 0, 0.92),
+          0 0 60px rgba(212, 175, 55, 0.08);
+      }
     }
-    .icon-btn {
-      width: 38px;
-      height: 38px;
-      border: none;
-      background: transparent;
-      color: #fff;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      border-radius: 50%;
-      cursor: pointer;
-      position: relative;
-    }
-    .icon-btn.gold-outline {
-      border: 1px solid rgba(207,163,52,0.35);
-      color: var(--gold);
-      background: rgba(207,163,52,0.08);
-    }
-    .brand-title {
-      font-family: 'Cinzel', serif;
-      font-size: 15px;
-      font-weight: 700;
-      letter-spacing: 1.4px;
-      color: var(--gold);
-      text-transform: uppercase;
-      text-align: center;
-      flex: 1;
-    }
-    .header-actions { display: flex; align-items: center; gap: 6px; }
-    .badge {
-      position: absolute;
-      top: 2px;
-      right: 2px;
-      min-width: 17px;
-      height: 17px;
-      border-radius: 999px;
-      background: var(--gold);
-      color: #111;
-      font-size: 10px;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 0 4px;
-    }
-    .badge.hidden { display: none; }
-
-    /* Main Views */
-    .main-content {
-      flex: 1;
-      padding: 16px 14px 86px;
-    }
-    .view { display: none; animation: fadeIn 0.2s ease; }
-    .view.active { display: block; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
-
-    /* Hero Banner */
-    .hero-card {
-      position: relative;
-      border-radius: 18px;
-      overflow: hidden;
-      height: 196px;
-      margin-bottom: 14px;
-      background: #1a1814;
-    }
-    .hero-card img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-    .hero-overlay {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(90deg, rgba(14,13,10,0.88) 0%, rgba(14,13,10,0.38) 65%, rgba(14,13,10,0.12) 100%);
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
-      padding: 18px 16px;
-    }
-    .hero-overlay h2 {
-      font-family: 'Cinzel', serif;
-      color: #fff;
-      font-size: 20px;
-      letter-spacing: 0.6px;
-      margin-bottom: 4px;
-    }
-    .hero-overlay p {
-      color: rgba(255,255,255,0.88);
-      font-size: 12.5px;
-      margin-bottom: 12px;
-    }
-    .btn-gold {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      background: var(--gold);
-      color: #14120d;
-      border: none;
-      border-radius: 10px;
-      padding: 10px 16px;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      width: fit-content;
-    }
-    .btn-gold.full { width: 100%; padding: 13px 16px; font-size: 14px; border-radius: 12px; }
-    .btn-outline-white {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      width: 100%;
-      padding: 13px 16px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: #fff;
-      color: var(--text-dark);
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
+    @media (max-width: 639px) {
+      body { padding: 0 !important; }
+      .titanium-frame {
+        border-radius: 0;
+        width: 100%;
+        height: 100dvh;
+        max-width: 100%;
+        max-height: 100dvh;
+      }
+      .status-bar-desktop, .home-indicator-desktop { display: none !important; }
     }
 
-    /* Quick Grid */
-    .quick-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-    .quick-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px 12px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      cursor: pointer;
-      font-size: 13.5px;
-      font-weight: 600;
-      color: var(--text-dark);
-    }
-    .quick-card svg { color: var(--gold); flex-shrink: 0; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-    .quote-banner {
-      width: 100%;
-      background: #fcfaf4;
-      border: 1px solid rgba(207,163,52,0.45);
-      border-radius: 14px;
-      padding: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      font-size: 13.5px;
-      font-weight: 600;
-      color: var(--text-dark);
-      cursor: pointer;
-      margin-bottom: 20px;
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
     }
-    .quote-banner svg { color: var(--gold); }
+    .screen-enter { animation: fadeSlideUp 0.26s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
 
-    /* Section Header */
-    .section-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 10px;
+    @keyframes shimmer {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(220%); }
     }
-    .section-head span {
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.8px;
-      color: var(--text-muted);
-      text-transform: uppercase;
-    }
-    .section-head button {
-      border: none;
-      background: transparent;
-      color: var(--gold);
-      font-size: 12.5px;
-      font-weight: 600;
-      cursor: pointer;
+    .shimmer-bar::after {
+      content: ''; position: absolute; inset: 0; width: 55%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.85), transparent);
+      animation: shimmer 1.6s infinite;
     }
 
-    /* Featured Card */
-    .featured-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 10px;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      cursor: pointer;
+    @keyframes badgePop {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.35); }
+      100% { transform: scale(1); }
     }
-    .featured-card img {
-      width: 72px;
-      height: 72px;
-      border-radius: 12px;
-      object-fit: cover;
-      flex-shrink: 0;
-    }
-    .featured-info h4 { font-size: 14px; font-weight: 700; margin-bottom: 3px; }
-    .featured-info p { font-size: 12px; color: var(--text-muted); margin-bottom: 6px; }
-    .pill {
-      display: inline-block;
-      background: var(--gold-soft);
-      color: #6b5212;
-      font-size: 11px;
-      font-weight: 600;
-      padding: 3px 9px;
-      border-radius: 999px;
-    }
+    .badge-pop { animation: badgePop 0.28s ease-out; }
 
-    /* Filter Chips */
-    .chips {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 12px;
-      margin-bottom: 4px;
-      scrollbar-width: none;
-    }
-    .chips::-webkit-scrollbar { display: none; }
-    .chip {
-      white-space: nowrap;
-      border: 1px solid var(--border);
-      background: #fff;
-      color: var(--text-dark);
-      padding: 7px 14px;
-      border-radius: 999px;
-      font-size: 12.5px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .chip.active {
-      background: var(--gold);
-      border-color: var(--gold);
-      color: #14120d;
-    }
+    .app-dark #screen-container { background-color: #121212 !important; color: #F8F6F1 !important; }
+    .app-dark .card-surface { background-color: #1c1c1c !important; border-color: #2c2c2c !important; color: #F8F6F1 !important; }
+    .app-dark .muted-text { color: #a3a3a3 !important; }
 
-    /* Product Grid */
-    .product-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
+    @media print {
+      body { background: #ffffff !important; padding: 0 !important; display: block !important; }
+      aside, #splash-screen, header, nav, #floating-support-btn, #support-sheet, #support-backdrop, #toast, #lightbox, #info-modal, .no-print { display: none !important; }
+      #phone-shell { max-width: 100% !important; width: 100% !important; height: auto !important; max-height: none !important; border-radius: 0 !important; box-shadow: none !important; overflow: visible !important; background: #ffffff !important; }
+      #screen-container { overflow: visible !important; background: #ffffff !important; color: #0B0B0B !important; padding: 0 !important; }
+      .invoice-paper { border: 1px solid #d1d5db !important; box-shadow: none !important; border-radius: 0 !important; }
     }
-    .product-card {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-    }
-    .product-img-wrap {
-      position: relative;
-      height: 128px;
-      background: #eae7df;
-    }
-    .product-img-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-    .wish-btn {
-      position: absolute;
-      top: 8px;
-      right: 8px;
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
-      border: none;
-      background: rgba(14,13,10,0.55);
-      color: #fff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-    }
-    .wish-btn.active { color: var(--gold); background: rgba(14,13,10,0.78); }
-    .product-body { padding: 10px; }
-    .product-body h4 {
-      font-size: 13px;
-      font-weight: 700;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      margin-bottom: 2px;
-    }
-    .product-body p { font-size: 11.5px; color: var(--text-muted); }
-
-    /* Gallery Grid */
-    .gallery-sub { font-size: 12.5px; color: var(--text-muted); margin-bottom: 12px; }
-    .gallery-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
-    .gallery-card {
-      position: relative;
-      height: 150px;
-      border-radius: 14px;
-      overflow: hidden;
-      cursor: pointer;
-      background: #222;
-    }
-    .gallery-card img { width: 100%; height: 100%; object-fit: cover; }
-    .gallery-card span {
-      position: absolute;
-      left: 0; right: 0; bottom: 0;
-      padding: 24px 10px 10px;
-      background: linear-gradient(transparent, rgba(0,0,0,0.82));
-      color: #fff;
-      font-size: 12px;
-      font-weight: 600;
-    }
-
-    /* Enquiry Form */
-    .form-group { margin-bottom: 14px; }
-    .form-group label {
-      display: block;
-      font-size: 12.5px;
-      font-weight: 600;
-      margin-bottom: 6px;
-      color: var(--text-dark);
-    }
-    .form-group input, .form-group textarea {
-      width: 100%;
-      border: 1px solid var(--border);
-      background: #fff;
-      border-radius: 12px;
-      padding: 12px;
-      font-family: inherit;
-      font-size: 13.5px;
-      color: var(--text-dark);
-      outline: none;
-    }
-    .form-group textarea { min-height: 105px; resize: vertical; }
-    .form-group input:focus, .form-group textarea:focus { border-color: var(--gold); }
-    .form-stack { display: flex; flex-direction: column; gap: 10px; margin-top: 8px; }
-
-    /* Wishlist List */
-    .wish-item {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 10px;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 10px;
-    }
-    .wish-item img { width: 64px; height: 64px; border-radius: 10px; object-fit: cover; }
-    .wish-item-info { flex: 1; }
-    .wish-item-info h4 { font-size: 14px; font-weight: 700; margin-bottom: 2px; }
-    .wish-item-info p { font-size: 12px; color: var(--text-muted); }
-    .trash-btn {
-      border: none;
-      background: transparent;
-      color: #8f887b;
-      padding: 8px;
-      cursor: pointer;
-    }
-
-    /* New Arrivals */
-    .arrival-banner {
-      background: var(--bg-dark);
-      color: #fff;
-      border-radius: 16px;
-      padding: 18px 16px;
-      margin-bottom: 14px;
-    }
-    .arrival-banner .tag {
-      font-size: 10.5px;
-      font-weight: 700;
-      letter-spacing: 1px;
-      color: var(--gold);
-      margin-bottom: 6px;
-    }
-    .arrival-banner h3 {
-      font-family: 'Cinzel', serif;
-      font-size: 18px;
-      margin-bottom: 6px;
-    }
-    .arrival-banner p { font-size: 12.5px; color: rgba(255,255,255,0.78); }
-    .arrival-card {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      overflow: hidden;
-      margin-bottom: 14px;
-    }
-    .arrival-card img { width: 100%; height: 175px; object-fit: cover; display: block; }
-    .arrival-card-body { padding: 12px 14px; }
-    .arrival-card-body h4 { font-size: 14.5px; font-weight: 700; margin-bottom: 3px; }
-    .arrival-card-body p { font-size: 12px; color: var(--text-muted); }
-
-    /* Info Box (About/Contact/Settings) */
-    .info-card {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 16px;
-      margin-bottom: 12px;
-      font-size: 13.5px;
-      line-height: 1.55;
-    }
-    .info-card h3 { font-family: 'Cinzel', serif; font-size: 16px; margin-bottom: 8px; }
-
-    /* Bottom Nav */
-    .bottom-nav {
-      position: fixed;
-      bottom: 0;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 100%;
-      max-width: 480px;
-      height: 68px;
-      background: var(--bg-dark);
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      align-items: center;
-      padding: 6px 8px;
-      z-index: 45;
-      border-top: 1px solid rgba(207,163,52,0.18);
-    }
-    .nav-item {
-      border: none;
-      background: transparent;
-      color: #bdb8ad;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
-      font-size: 11px;
-      font-weight: 500;
-      height: 52px;
-      border-radius: 12px;
-      cursor: pointer;
-    }
-    .nav-item.active {
-      color: var(--gold);
-      background: rgba(207,163,52,0.14);
-      font-weight: 600;
-    }
-
-    /* Drawer */
-    .drawer-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0,0,0,0.62);
-      z-index: 60;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.22s ease;
-    }
-    .drawer-backdrop.open { opacity: 1; pointer-events: auto; }
-    .drawer {
-      position: fixed;
-      top: 0;
-      bottom: 0;
-      left: 0;
-      width: 280px;
-      max-width: 82vw;
-      background: var(--bg-drawer);
-      color: #fff;
-      z-index: 70;
-      transform: translateX(-100%);
-      transition: transform 0.25s ease;
-      display: flex;
-      flex-direction: column;
-    }
-    .drawer.open { transform: translateX(0); }
-    .drawer-head {
-      padding: 20px 16px;
-      border-bottom: 1px solid rgba(255,255,255,0.08);
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-    }
-    .drawer-head h3 {
-      font-family: 'Cinzel', serif;
-      color: var(--gold);
-      font-size: 15px;
-      letter-spacing: 0.8px;
-      margin-bottom: 4px;
-    }
-    .drawer-head p { font-size: 12px; color: #bdb8ad; }
-    .drawer-links { flex: 1; overflow-y: auto; padding: 10px 0; }
-    .drawer-sep { height: 1px; background: rgba(255,255,255,0.08); margin: 8px 16px; }
-    .drawer-btn {
-      width: 100%;
-      border: none;
-      background: transparent;
-      color: #f0ece3;
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      padding: 13px 18px;
-      font-size: 14px;
-      font-weight: 500;
-      cursor: pointer;
-      text-align: left;
-    }
-    .drawer-btn svg { color: var(--gold); }
-    .drawer-foot {
-      padding: 14px 18px;
-      border-top: 1px solid rgba(255,255,255,0.08);
-      font-size: 12px;
-      color: #8f887b;
-    }
-
-    /* Lightbox & Toast */
-    .lightbox {
-      position: fixed;
-      inset: 0;
-      background: rgba(0,0,0,0.92);
-      z-index: 90;
-      display: none;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-    }
-    .lightbox.open { display: flex; }
-    .lightbox img { max-width: 100%; max-height: 76vh; border-radius: 12px; object-fit: contain; }
-    .lightbox p { color: #fff; margin-top: 12px; font-size: 14px; font-weight: 600; }
-    .toast {
-      position: fixed;
-      bottom: 80px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: #1c1a16;
-      color: #fff;
-      padding: 10px 16px;
-      border-radius: 999px;
-      font-size: 12.5px;
-      z-index: 95;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.2s ease;
-    }
-    .toast.show { opacity: 1; }
-    .empty-state { text-align: center; padding: 48px 20px; color: var(--text-muted); font-size: 13.5px; }
   </style>
 </head>
-<body>
-  <div class="app-shell">
-    <!-- Top Header -->
-    <header class="topbar">
-      <button class="icon-btn" id="leftNavBtn" aria-label="Menu">
-        <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path d="M4 6h16M4 12h16M4 18h16"/>
-        </svg>
-      </button>
-      <div class="brand-title" id="topbarTitle">ALI SON'S SISODIYA</div>
-      <div class="header-actions">
-        <button class="icon-btn" onclick="openView('wishlist')" aria-label="Wishlist">
-          <svg width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
-            <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/>
-          </svg>
-          <span class="badge hidden" id="wishBadge">0</span>
+<body class="min-h-screen flex flex-col lg:flex-row items-center justify-center gap-6 sm:p-6">
+
+  <!-- SMARTPHONE SHELL -->
+  <div id="phone-shell" class="relative w-full bg-paper titanium-frame overflow-hidden flex flex-col select-none transition-all duration-300">
+
+    <!-- DESKTOP STATUS BAR -->
+    <div class="status-bar-desktop bg-obsidian text-paper h-10 px-6 flex items-center justify-between text-[11px] font-semibold shrink-0 z-40">
+      <span id="live-clock">9:41</span>
+      <div class="w-[104px] h-[25px] bg-black rounded-full flex items-center justify-end pr-2.5 shadow-inner border border-white/5">
+        <div class="w-2.5 h-2.5 rounded-full bg-[#1a2234] ring-1 ring-white/10"></div>
+      </div>
+      <div class="flex items-center gap-1.5">
+        <i class="ph-fill ph-cell-signal-full text-[11px]"></i>
+        <i class="ph-fill ph-wifi-high text-[11px]"></i>
+        <i class="ph-fill ph-battery-full text-sm text-emerald-400"></i>
+      </div>
+    </div>
+
+    <!-- SPLASH SCREEN -->
+    <div id="splash-screen" onclick="enterApp()" class="absolute inset-0 sm:top-10 bg-obsidian z-50 flex flex-col items-center justify-center p-8 cursor-pointer transition-opacity duration-500">
+      <button onclick="event.stopPropagation(); enterApp();" class="absolute top-4 right-5 text-[11px] text-stone/70 hover:text-gold px-3 py-1 rounded-full border border-white/15">Skip</button>
+      <div class="w-24 h-24 rounded-full border-2 border-gold/80 flex flex-col items-center justify-center shadow-[0_0_40px_rgba(212,175,55,0.22)] mb-5 bg-surface/60">
+        <span class="font-serif text-3xl font-bold gold-text tracking-wider">ASS</span>
+      </div>
+      <h1 class="font-serif gold-text text-xl font-bold tracking-[0.14em] text-center">ALI SON'S SISODIYA</h1>
+      <p class="text-paper text-xs tracking-[0.42em] mt-1.5 font-medium">MARBLE</p>
+      <div class="w-40 h-1 bg-white/10 rounded-full overflow-hidden relative mt-8 shimmer-bar">
+        <div class="h-full gold-gradient w-2/3 rounded-full"></div>
+      </div>
+      <p class="text-stone/80 text-[11px] tracking-wide mt-4 text-center">Luxury in Every Marble • Makrana, Rajasthan</p>
+      <p class="text-muted text-[10px] mt-10 animate-pulse">Tap anywhere to explore</p>
+    </div>
+
+    <!-- TOP APP BAR -->
+    <header class="bg-obsidian text-paper h-14 px-2 flex items-center justify-between shrink-0 z-30 border-b border-white/10">
+      <div class="flex items-center">
+        <button id="back-btn" onclick="goBack()" class="hidden p-2 rounded-full hover:bg-white/10 active:scale-90 transition" aria-label="Back">
+          <i class="ph ph-arrow-left text-xl"></i>
         </button>
-        <button class="icon-btn gold-outline" onclick="openView('arrivals')" aria-label="New Arrivals">
-          <svg width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
-            <path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/>
-          </svg>
+        <button id="menu-btn" onclick="toggleDrawer(true)" class="p-2 rounded-full hover:bg-white/10 active:scale-90 transition" aria-label="Menu">
+          <i class="ph ph-list text-xl"></i>
+        </button>
+      </div>
+
+      <h1 id="app-bar-title" class="font-serif gold-text text-[12.5px] font-bold tracking-[0.09em] truncate max-w-[165px]">ALI SON'S SISODIYA</h1>
+
+      <div class="flex items-center">
+        <button onclick="toggleSearchOverlay(true)" class="p-1.5 rounded-full hover:bg-white/10 active:scale-90 transition" aria-label="Search">
+          <i class="ph ph-magnifying-glass text-lg"></i>
+        </button>
+        <button onclick="navigate('wishlist')" class="relative p-1.5 rounded-full hover:bg-white/10 active:scale-90 transition" aria-label="Wishlist">
+          <i class="ph ph-heart text-lg"></i>
+          <span id="wishlist-badge" class="hidden absolute top-0.5 right-0.5 min-w-[15px] h-[15px] px-0.5 bg-white/20 text-paper text-[9px] font-bold rounded-full flex items-center justify-center">0</span>
+        </button>
+        <button onclick="navigate('cart')" class="relative p-1.5 rounded-full hover:bg-white/10 active:scale-90 transition" aria-label="Cart">
+          <i class="ph ph-shopping-cart text-lg text-gold"></i>
+          <span id="cart-badge" class="hidden absolute top-0.5 right-0.5 min-w-[16px] h-4 px-1 gold-gradient text-obsidian text-[9px] font-bold rounded-full flex items-center justify-center">0</span>
         </button>
       </div>
     </header>
 
-    <!-- Main Content -->
-    <main class="main-content">
-      <!-- HOME VIEW -->
-      <section class="view active" id="view-home">
-        <div class="hero-card">
-          <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=80" alt="Premium Marble">
-          <div class="hero-overlay">
-            <h2>PREMIUM MARBLE</h2>
-            <p>For Your Dream Spaces</p>
-            <button class="btn-gold" onclick="openView('products')">Explore Collection →</button>
-          </div>
+    <!-- SEARCH OVERLAY -->
+    <div id="search-overlay" class="hidden absolute inset-x-0 top-14 sm:top-24 bg-obsidian/98 text-paper z-40 p-3 border-b border-gold/30 shadow-2xl">
+      <div class="flex items-center gap-2">
+        <div class="flex-1 flex items-center bg-surface border border-gold/40 rounded-xl px-3 py-2">
+          <i class="ph ph-magnifying-glass text-gold mr-2"></i>
+          <input id="global-search-input" oninput="handleGlobalSearch(this.value)" type="text" placeholder="Search Makrana, Albeta, Temple..." class="bg-transparent text-xs text-paper w-full focus:outline-none placeholder:text-muted" />
         </div>
-
-        <div class="quick-grid">
-          <button class="quick-card" onclick="filterAndGo('Temple Work')">
-            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M3 21h18M5 21V9l7-5 7 5v12M9 21v-6h6v6"/></svg>
-            Temples
-          </button>
-          <button class="quick-card" onclick="filterAndGo('Mosque Work')">
-            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M4 21h16M6 21V11a6 6 0 0 1 12 0v10M12 2v3"/></svg>
-            Mosque Work
-          </button>
-          <button class="quick-card" onclick="filterAndGo('Slabs')">
-            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M12 3L2 8l10 5 10-5-10-5zM2 14l10 5 10-5"/></svg>
-            Slabs
-          </button>
-          <button class="quick-card" onclick="openView('gallery')">
-            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 16l5-5 4 4 3-3 6 6"/></svg>
-            Gallery
-          </button>
-        </div>
-
-        <button class="quote-banner" onclick="openView('enquiry')">
-          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>
-          Request Quotation / Enquiry
-        </button>
-
-        <div class="section-head">
-          <span>Featured Marble</span>
-          <button onclick="openView('products')">View All</button>
-        </div>
-        <div id="featuredContainer"></div>
-      </section>
-
-      <!-- PRODUCTS VIEW -->
-      <section class="view" id="view-products">
-        <div class="chips" id="categoryChips"></div>
-        <div class="product-grid" id="productGrid"></div>
-      </section>
-
-      <!-- GALLERY VIEW -->
-      <section class="view" id="view-gallery">
-        <p class="gallery-sub">Tap any project to preview full screen.</p>
-        <div class="gallery-grid" id="galleryGrid"></div>
-      </section>
-
-      <!-- ENQUIRY VIEW -->
-      <section class="view" id="view-enquiry">
-        <form id="enquiryForm">
-          <div class="form-group">
-            <label>Full Name *</label>
-            <input type="text" id="enqName" placeholder="Enter your name" required />
-          </div>
-          <div class="form-group">
-            <label>Phone Number *</label>
-            <input type="tel" id="enqPhone" placeholder="+91 99000 00000" required />
-          </div>
-          <div class="form-group">
-            <label>Message</label>
-            <textarea id="enqMsg" placeholder="Tell us about your marble requirement, quantity, or project..."></textarea>
-          </div>
-          <div class="form-stack">
-            <button type="submit" class="btn-gold full" id="enqSubmitBtn">Send Enquiry</button>
-            <button type="button" class="btn-outline-white" onclick="openWhatsApp()">
-              <span style="color:#16a34a;font-size:17px;">●</span> Chat on WhatsApp
-            </button>
-          </div>
-        </form>
-      </section>
-
-      <!-- WISHLIST VIEW -->
-      <section class="view" id="view-wishlist">
-        <div id="wishlistContainer"></div>
-      </section>
-
-      <!-- NEW ARRIVALS VIEW -->
-      <section class="view" id="view-arrivals">
-        <div class="arrival-banner">
-          <div class="tag">JUST ARRIVED</div>
-          <h3>2026 MAKRANA COLLECTION</h3>
-          <p>Hand-selected pure white slabs &amp; temple carvings.</p>
-        </div>
-        <div id="arrivalsContainer"></div>
-      </section>
-
-      <!-- ABOUT US VIEW -->
-      <section class="view" id="view-about">
-        <div class="info-card">
-          <h3>Ali Son's Sisodiya</h3>
-          <p>Located in Makrana, Rajasthan, we specialize in premium Makrana White Marble, Albeta, Dungri, luxury bookmatched slabs, temple carving, mandirs, and mosque jali &amp; mihrab work.</p>
-        </div>
-      </section>
-
-      <!-- CONTACT US VIEW -->
-      <section class="view" id="view-contact">
-        <div class="info-card">
-          <h3>Visit &amp; Contact</h3>
-          <p><strong>Location:</strong> Makrana, Rajasthan, India</p>
-          <p style="margin-top:8px;"><button class="btn-gold" onclick="openWhatsApp()">Chat on WhatsApp</button></p>
-        </div>
-      </section>
-
-      <!-- SETTINGS VIEW -->
-      <section class="view" id="view-settings">
-        <div class="info-card">
-          <h3>App Settings</h3>
-          <p>Connected to Firebase project: <strong>alisonssisodiyamarble</strong></p>
-          <p style="margin-top:10px;"><button class="btn-outline-white" onclick="clearWishlist()">Clear Saved Wishlist</button></p>
-        </div>
-      </section>
-    </main>
-
-    <!-- Bottom Navigation -->
-    <nav class="bottom-nav">
-      <button class="nav-item active" data-view="home" onclick="openView('home')">
-        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1v-9.5z"/></svg>
-        Home
-      </button>
-      <button class="nav-item" data-view="products" onclick="openView('products')">
-        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path d="M12 2l9 5-9 5-9-5 9-5zM3 12l9 5 9-5M3 17l9 5 9-5"/></svg>
-        Products
-      </button>
-      <button class="nav-item" data-view="gallery" onclick="openView('gallery')">
-        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 16l5-5 4 4 3-3 6 6"/></svg>
-        Gallery
-      </button>
-      <button class="nav-item" data-view="enquiry" onclick="openView('enquiry')">
-        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
-        Enquiry
-      </button>
-    </nav>
-  </div>
-
-  <!-- Side Drawer -->
-  <div class="drawer-backdrop" id="drawerBackdrop" onclick="toggleDrawer(false)"></div>
-  <aside class="drawer" id="drawer">
-    <div class="drawer-head">
-      <div>
-        <h3>ALI SON'S SISODIYA</h3>
-        <p>Luxury in Every Marble</p>
+        <button onclick="toggleSearchOverlay(false)" class="text-xs text-gold font-semibold px-2 py-2">Cancel</button>
       </div>
-      <button class="icon-btn" onclick="toggleDrawer(false)" aria-label="Close">✕</button>
+      <div id="search-results" class="mt-2 max-h-60 overflow-y-auto space-y-1.5"></div>
     </div>
-    <div class="drawer-links">
-      <button class="drawer-btn" onclick="drawerGo('home')">Home</button>
-      <button class="drawer-btn" onclick="drawerGo('products')">Products</button>
-      <button class="drawer-btn" onclick="drawerGo('gallery')">Gallery</button>
-      <button class="drawer-btn" onclick="drawerGo('enquiry')">Enquiry</button>
-      <div class="drawer-sep"></div>
-      <button class="drawer-btn" onclick="drawerGo('wishlist')">Wishlist</button>
-      <button class="drawer-btn" onclick="drawerGo('arrivals')">New Arrivals</button>
-      <button class="drawer-btn" onclick="drawerGo('about')">About Us</button>
-      <button class="drawer-btn" onclick="drawerGo('contact')">Contact Us</button>
-      <button class="drawer-btn" onclick="drawerGo('settings')">Settings</button>
-    </div>
-    <div class="drawer-foot">Makrana, Rajasthan, India</div>
-  </aside>
 
-  <!-- Fullscreen Lightbox -->
-  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
-    <img id="lightboxImg" src="" alt="">
-    <p id="lightboxCaption"></p>
+    <!-- SIDE DRAWER -->
+    <div id="drawer-backdrop" onclick="toggleDrawer(false)" class="hidden absolute inset-0 sm:top-10 bg-black/65 z-40"></div>
+    <aside id="side-drawer" class="absolute top-0 sm:top-10 bottom-0 left-0 w-[272px] bg-obsidian text-paper z-50 transform -translate-x-full transition-transform duration-300 flex flex-col border-r border-gold/25">
+      <div class="p-5 border-b border-white/10 flex items-start justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full border border-gold flex items-center justify-center font-serif text-gold font-bold text-sm">ASS</div>
+          <div>
+            <p class="font-serif text-gold font-bold text-xs tracking-wider">ALI SON'S SISODIYA</p>
+            <p class="text-[10px] text-stone/70 mt-0.5">Makrana, Rajasthan</p>
+          </div>
+        </div>
+        <button onclick="toggleDrawer(false)" class="p-1 text-stone hover:text-gold"><i class="ph ph-x text-lg"></i></button>
+      </div>
+      <nav class="flex-1 overflow-y-auto py-2 text-xs">
+        <button onclick="drawerGo('home')" class="w-full flex items-center gap-3 px-5 py-2.5 hover:bg-surface transition"><i class="ph ph-house text-gold text-lg"></i> Home</button>
+        <button onclick="drawerGo('products')" class="w-full flex items-center gap-3 px-5 py-2.5 hover:bg-surface transition"><i class="ph ph-squares-four text-gold text-lg"></i> Products Catalog</button>
+        <button onclick="drawerGo('cart')" class="w-full flex items-center justify-between px-5 py-2.5 hover:bg-surface transition">
+          <span class="flex items-center gap-3"><i class="ph ph-shopping-cart text-gold text-lg"></i> My Cart</span>
+          <span id="drawer-cart-count" class="text-[10px] gold-gradient text-obsidian font-bold px-2 py-0.5 rounded-full">0</span>
+        </button>
+        <button onclick="drawerGo('orders')" class="w-full flex items-center justify-between px-5 py-2.5 hover:bg-surface transition">
+          <span class="flex items-center gap-3"><i class="ph ph-receipt text-gold text-lg"></i> My Orders & Invoices</span>
+          <span id="drawer-order-count" class="text-[10px] bg-white/10 text-gold font-bold px-2 py-0.5 rounded-full">0</span>
+        </button>
+        <button onclick="drawerGo('temple-work')" class="w-full flex items-center gap-3 px-5 py-2.5 hover:bg-surface transition"><i class="ph ph-bank text-gold text-lg"></i> Temple Work</button>
+        <button onclick="drawerGo('mosque-work')" class="w-full flex items-center gap-3 px-5 py-2.5 hover:bg-surface transition"><i class="ph ph-mosque text-gold text-lg"></i> Mosque Work</button>
+        <button onclick="drawerGo('gallery')" class="w-full flex items-center gap-3 px-5 py-2.5 hover:bg-surface transition"><i class="ph ph-images text-gold text-lg"></i> Project Gallery</button>
+        <button onclick="drawerGo('new-arrivals')" class="w-full flex items-center gap-3 px-5 py-2.5 hover:bg-surface transition"><i class="ph ph-sparkle text-gold text-lg"></i> New Arrivals</button>
+        <div class="my-2 border-t border-white/10"></div>
+        <button onclick="drawerGo('wishlist')" class="w-full flex items-center gap-3 px-5 py-2.5 hover:bg-surface transition"><i class="ph ph-heart text-gold text-lg"></i> Wishlist</button>
+        <button onclick="drawerGo('enquiry')" class="w-full flex items-center gap-3 px-5 py-2.5 hover:bg-surface transition"><i class="ph ph-envelope-simple text-gold text-lg"></i> Enquiry / Quotation</button>
+        <button onclick="drawerGo('about')" class="w-full flex items-center gap-3 px-5 py-2.5 hover:bg-surface transition"><i class="ph ph-info text-gold text-lg"></i> About Us</button>
+        <button onclick="drawerGo('contact')" class="w-full flex items-center gap-3 px-5 py-2.5 hover:bg-surface transition"><i class="ph ph-map-pin text-gold text-lg"></i> Contact Us</button>
+        <button onclick="drawerGo('settings')" class="w-full flex items-center gap-3 px-5 py-2.5 hover:bg-surface transition"><i class="ph ph-gear text-gold text-lg"></i> Settings</button>
+        <div class="my-2 border-t border-white/10"></div>
+        <button onclick="toggleDrawer(false); toggleSupportSheet(true);" class="w-full flex items-center gap-3 px-5 py-2.5 text-emerald-400 hover:bg-surface transition font-semibold"><i class="ph-fill ph-phone-call text-lg"></i> Call Support & Dispatch</button>
+      </nav>
+      <div class="p-3.5 border-t border-white/10 text-[10px] text-muted text-center">Direct Quarry Supply • Pan-India Delivery</div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main id="screen-container" class="flex-1 overflow-y-auto no-scrollbar bg-paper text-obsidian relative transition-colors duration-300"></main>
+
+    <!-- FLOATING SUPPORT BUTTON -->
+    <button id="floating-support-btn" onclick="toggleSupportSheet(true)" aria-label="Call Support" class="absolute bottom-[82px] right-3.5 z-30 w-11 h-11 rounded-full bg-obsidian border border-gold text-gold shadow-[0_8px_24px_rgba(0,0,0,0.45)] flex items-center justify-center hover:scale-105 active:scale-95 transition">
+      <i class="ph-fill ph-phone-call text-xl"></i>
+    </button>
+
+    <!-- SUPPORT SHEET -->
+    <div id="support-backdrop" onclick="toggleSupportSheet(false)" class="hidden absolute inset-0 sm:top-10 bg-black/65 z-50"></div>
+    <div id="support-sheet" class="absolute inset-x-0 bottom-0 bg-obsidian text-paper rounded-t-3xl border-t border-gold/40 z-50 transform translate-y-full transition-transform duration-300 p-5 space-y-3 shadow-2xl">
+      <div class="w-10 h-1 bg-white/25 rounded-full mx-auto -mt-1 mb-1"></div>
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="font-serif text-base font-bold text-gold">Direct Support & Dispatch</h3>
+          <p class="text-[11px] text-stone/70">Makrana Quarry & Billing Desk • 9 AM – 8 PM IST</p>
+        </div>
+        <button onclick="toggleSupportSheet(false)" class="p-1.5 rounded-full bg-white/10 text-stone hover:text-gold"><i class="ph ph-x text-base"></i></button>
+      </div>
+      <div class="space-y-2">
+        <a id="support-call-link" href="tel:+919900000000" onclick="showToast('Dialing Sales & Orders...')" class="w-full flex items-center gap-3 p-3 rounded-xl bg-surface border border-gold/30 hover:border-gold transition">
+          <div class="w-9 h-9 rounded-full gold-gradient text-obsidian flex items-center justify-center shrink-0"><i class="ph-fill ph-phone-call text-lg"></i></div>
+          <div class="flex-1"><p class="text-xs font-bold">Call Sales & Orders</p><p id="support-call-text" class="text-[10px] text-gold">+91 99000 00000</p></div>
+          <i class="ph ph-caret-right text-stone/60"></i>
+        </a>
+        <button onclick="toggleSupportSheet(false); openWhatsApp('Support & Order Assistance');" class="w-full flex items-center gap-3 p-3 rounded-xl bg-emerald-700/25 border border-emerald-500/40 hover:bg-emerald-700/35 transition text-left">
+          <div class="w-9 h-9 rounded-full bg-emerald-600 text-white flex items-center justify-center shrink-0"><i class="ph-fill ph-whatsapp-logo text-lg"></i></div>
+          <div class="flex-1"><p class="text-xs font-bold">WhatsApp Support Chat</p><p class="text-[10px] text-emerald-300">Instant slab photos & dispatch updates</p></div>
+          <i class="ph ph-caret-right text-emerald-300/70"></i>
+        </button>
+      </div>
+      <form onsubmit="submitCallback(event)" class="pt-2 border-t border-white/10 space-y-2">
+        <p class="text-[11px] font-semibold text-gold">Request an Instant Callback</p>
+        <div class="flex gap-2">
+          <input id="cb-phone" required type="tel" placeholder="Enter your mobile number" class="flex-1 bg-surface border border-white/20 rounded-xl px-3 py-2 text-xs text-paper focus:outline-none focus:border-gold" />
+          <button type="submit" class="gold-gradient text-obsidian text-xs font-bold px-4 py-2 rounded-xl shrink-0 active:scale-95 transition">Call Me</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- BOTTOM NAV -->
+    <nav class="bg-obsidian text-stone h-[64px] px-1.5 flex items-center justify-around shrink-0 border-t border-white/10 z-30">
+      <button onclick="navigate('home')" data-tab="home" class="nav-btn flex flex-col items-center gap-0.5 px-3 py-1.5 rounded-xl transition"><i class="ph ph-house text-xl"></i><span class="text-[10px] font-medium">Home</span></button>
+      <button onclick="navigate('products')" data-tab="products" class="nav-btn flex flex-col items-center gap-0.5 px-3 py-1.5 rounded-xl transition"><i class="ph ph-package text-xl"></i><span class="text-[10px] font-medium">Products</span></button>
+      <button onclick="navigate('gallery')" data-tab="gallery" class="nav-btn flex flex-col items-center gap-0.5 px-3 py-1.5 rounded-xl transition"><i class="ph ph-images text-xl"></i><span class="text-[10px] font-medium">Gallery</span></button>
+      <button onclick="navigate('orders')" data-tab="orders" class="nav-btn flex flex-col items-center gap-0.5 px-3 py-1.5 rounded-xl transition"><i class="ph ph-receipt text-xl"></i><span class="text-[10px] font-medium">Orders</span></button>
+      <button onclick="toggleDrawer(true)" class="flex flex-col items-center gap-0.5 px-3 py-1.5 rounded-xl text-stone hover:text-gold transition"><i class="ph ph-dots-three-outline text-xl"></i><span class="text-[10px] font-medium">More</span></button>
+    </nav>
+
+    <div class="home-indicator-desktop bg-obsidian h-4 flex items-center justify-center shrink-0 z-30"><div class="w-28 h-1 bg-white/30 rounded-full"></div></div>
+
+    <!-- LIGHTBOX -->
+    <div id="lightbox" onclick="closeLightbox()" class="hidden absolute inset-0 sm:top-10 bg-black/95 z-50 flex flex-col items-center justify-center p-5">
+      <button onclick="closeLightbox()" class="absolute top-4 right-4 text-paper bg-white/10 p-2 rounded-full hover:bg-gold hover:text-obsidian transition"><i class="ph ph-x text-lg"></i></button>
+      <img id="lightbox-img" src="" alt="Project Preview" class="max-h-[65%] w-full object-cover rounded-2xl border border-gold/50 shadow-2xl" />
+      <p id="lightbox-title" class="text-paper font-serif text-base font-bold mt-4 text-center"></p>
+      <p id="lightbox-meta" class="text-gold text-xs mt-1 text-center"></p>
+    </div>
+
+    <!-- INFO MODAL -->
+    <div id="info-modal" onclick="closeInfoModal()" class="hidden absolute inset-0 sm:top-10 bg-black/75 z-50 flex items-center justify-center p-5">
+      <div onclick="event.stopPropagation()" class="bg-paper text-obsidian rounded-2xl p-5 w-full max-w-[320px] shadow-2xl border border-gold/40">
+        <div class="flex items-center justify-between mb-2">
+          <h3 id="modal-title" class="font-serif font-bold text-base"></h3>
+          <button onclick="closeInfoModal()" class="text-muted hover:text-obsidian"><i class="ph ph-x text-lg"></i></button>
+        </div>
+        <div id="modal-body" class="text-xs text-obsidian/80 leading-relaxed space-y-2"></div>
+        <button onclick="closeInfoModal()" class="mt-4 w-full bg-obsidian text-gold text-xs font-bold py-2.5 rounded-xl">Close</button>
+      </div>
+    </div>
+
+    <!-- TOAST -->
+    <div id="toast" class="pointer-events-none opacity-0 translate-y-2 transition-all duration-300 absolute bottom-24 left-1/2 -translate-x-1/2 bg-obsidian text-paper border border-gold/60 text-xs font-medium px-4 py-2.5 rounded-full shadow-2xl z-50 whitespace-nowrap flex items-center gap-2">
+      <i class="ph-fill ph-check-circle text-gold"></i>
+      <span id="toast-text">Notification</span>
+    </div>
   </div>
-
-  <div class="toast" id="toast"></div>
 
   <!-- Firebase Compat SDK -->
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
   <script>
+    // =============================================
+    // FIREBASE LIVE CONNECTION (alisonssisodiyamarble)
+    // =============================================
     const firebaseConfig = {
       apiKey: "AIzaSyBplGKqumGHjj3BIx6NDJPwISsVDNrI4GA",
       authDomain: "alisonssisodiyamarble.firebaseapp.com",
@@ -823,301 +327,781 @@
       appId: "1:1057582634929:web:96cbe3d374ae7f618f0f90",
       measurementId: "G-W5BKDE3XCE"
     };
-
     firebase.initializeApp(firebaseConfig);
     const db = firebase.firestore();
 
-    // Default fallback data
-    let products = [
+    let whatsappNumber = '919900000000';
+
+    const heroSlides = [
       {
-        id: 'p1',
-        name: 'Makrana White Marble',
-        category: 'White Marble',
-        subtitle: 'Premium Quality • Pure White',
-        image: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=700&q=80',
-        featured: false,
-        isNew: true
+        title: 'Makrana White Marble',
+        subtitle: 'Pure quarry slabs with timeless sheen',
+        cta: 'Explore Collection',
+        category: 'All',
+        image: 'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=900&q=80',
+        fallback: 'https://placehold.co/800x500/161616/D4AF37?text=Makrana+White+Marble'
       },
       {
-        id: 'p2',
-        name: 'Temple Carving & Mandirs',
-        category: 'Temple Work',
-        subtitle: 'Hand-Chiseled Sacred Architecture',
-        image: 'https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&w=700&q=80',
-        featured: false,
-        isNew: true
+        title: 'Sacred Temple Carvings',
+        subtitle: 'Hand-chiseled domes, pillars & mandirs',
+        cta: 'View Temple Work',
+        screen: 'temple-work',
+        image: 'https://images.unsplash.com/photo-1582510003544-4d00b7f74220?w=900&q=80',
+        fallback: 'https://placehold.co/800x500/161616/D4AF37?text=Sacred+Temple+Carvings'
       },
       {
-        id: 'p3',
-        name: 'Mosque Jali & Mihrab',
-        category: 'Mosque Work',
-        subtitle: 'Traditional Islamic Craftsmanship',
-        image: 'https://images.unsplash.com/photo-1564507592333-c60657eea523?auto=format&fit=crop&w=700&q=80',
-        featured: false,
-        isNew: false
-      },
-      {
-        id: 'p4',
-        name: 'Luxury Bookmatched Slabs',
-        category: 'Slabs',
-        subtitle: 'Statement Walls & Flooring',
-        image: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=700&q=80',
-        featured: true,
-        badge: 'Bookmatched',
-        isNew: false
+        title: 'Mosque Jali & Domes',
+        subtitle: 'Geometric marble artistry & mihrabs',
+        cta: 'View Mosque Work',
+        screen: 'mosque-work',
+        image: 'https://images.unsplash.com/photo-1548013146-72479768bada?w=900&q=80',
+        fallback: 'https://placehold.co/800x500/161616/D4AF37?text=Mosque+Jali+%26+Domes'
       }
     ];
 
-    let galleryItems = [
-      { id: 'g1', title: 'Makrana White Marble', image: products[0].image },
-      { id: 'g2', title: 'Temple Carving & Mandirs', image: products[1].image },
-      { id: 'g3', title: 'Mosque Jali & Mihrab', image: products[2].image },
-      { id: 'g4', title: 'Luxury Bookmatched Slabs', image: products[3].image }
+    // Live data from Firestore (empty until loaded)
+    let catalog = [];
+    let galleryItems = [];
+
+    const newLots = [
+      { lot: 'Lot #MK-2026-14', name: 'Albeta Mirror White', dims: '8.5 ft × 5.2 ft', qty: '42 Slabs', status: 'In Stock', img: 'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=700&q=80' },
+      { lot: 'Lot #MK-2026-19', name: 'Dungri Gold Vein', dims: '7.8 ft × 4.9 ft', qty: '28 Slabs', status: 'In Stock', img: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=700&q=80' }
     ];
 
-    let categories = ['All', 'White Marble', 'Slabs', 'Temple Work', 'Mosque Work'];
-    let activeCategory = 'All';
-    let currentView = 'home';
-    let whatsappNumber = '919900000000';
-    let wishlist = JSON.parse(localStorage.getItem('asis_wishlist') || '[]');
-
-    const titles = {
-      home: "ALI SON'S SISODIYA",
-      products: 'PRODUCTS',
-      gallery: 'GALLERY',
-      enquiry: 'ENQUIRY',
-      wishlist: 'WISHLIST',
-      arrivals: 'NEW ARRIVALS',
-      about: 'ABOUT US',
-      contact: 'CONTACT US',
-      settings: 'SETTINGS'
+    const state = {
+      screen: 'home',
+      history: [],
+      heroIndex: 0,
+      catalogFilter: 'All',
+      catalogSearch: '',
+      galleryFilter: 'All',
+      templeTab: 'Home Temple',
+      mosqueTab: 'Jali Work',
+      enquiryTab: 'contact',
+      selectedProductId: '',
+      selectedThumb: 0,
+      selectedFinish: 'Mirror Polish',
+      selectedSize: 'Slab',
+      calcArea: 500,
+      wishlist: new Set(JSON.parse(localStorage.getItem('assm_wishlist') || '[]')),
+      cart: JSON.parse(localStorage.getItem('assm_cart') || '[]'),
+      includeFreight: true,
+      orders: JSON.parse(localStorage.getItem('assm_orders') || '[]'),
+      activeInvoiceNo: '',
+      prefillProduct: '',
+      darkPreview: false,
+      language: 'English',
+      notifPush: true
     };
 
-    const backViews = new Set(['wishlist', 'arrivals', 'about', 'contact', 'settings']);
+    const formatINR = n => '₹' + Math.round(n || 0).toLocaleString('en-IN');
 
-    function showToast(msg) {
-      const t = document.getElementById('toast');
-      t.textContent = msg;
-      t.classList.add('show');
-      clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
+    function persistLocal() {
+      localStorage.setItem('assm_wishlist', JSON.stringify([...state.wishlist]));
+      localStorage.setItem('assm_cart', JSON.stringify(state.cart));
+      localStorage.setItem('assm_orders', JSON.stringify(state.orders));
     }
 
-    function openView(name) {
-      currentView = name;
-      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
-      const target = document.getElementById('view-' + name);
-      if (target) target.classList.add('active');
-
-      document.getElementById('topbarTitle').textContent = titles[name] || "ALI SON'S SISODIYA";
-
-      const leftBtn = document.getElementById('leftNavBtn');
-      if (backViews.has(name)) {
-        leftBtn.innerHTML = '<svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>';
-        leftBtn.onclick = () => openView('home');
-      } else {
-        leftBtn.innerHTML = '<svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>';
-        leftBtn.onclick = () => toggleDrawer(true);
-      }
-
-      document.querySelectorAll('.nav-item').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.view === name);
-      });
-
-      if (name === 'wishlist') renderWishlist();
-      if (name === 'products') renderProducts();
-      if (name === 'gallery') renderGallery();
-      if (name === 'arrivals') renderArrivals();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+    // Normalize product doc coming from admin.html
+    function normalizeProduct(d) {
+      const data = d.data();
+      const rate = Number(data.price || data.avgRate || 250);
+      const sizesArr = Array.isArray(data.sizes)
+        ? data.sizes
+        : (data.sizes ? String(data.sizes).split(',').map(s => s.trim()).filter(Boolean) : ['Slab', 'Tile', 'Custom Cut']);
+      const imgUrl = data.image || (data.images && data.images[0]) || 'https://placehold.co/600x450/E5E7EB/0B0B0B?text=Marble';
+      return {
+        id: d.id,
+        name: data.name || 'Marble Slab',
+        grade: data.grade || data.category || 'Makrana',
+        category: data.category || 'Premium Marble',
+        priceMin: data.priceMin || rate,
+        priceMax: data.priceMax || rate,
+        avgRate: rate,
+        subtitle: data.subtitle || data.sizes || data.category || 'Premium Quality',
+        description: data.description || 'Authentic Makrana marble supplied directly from our yard.',
+        thickness: data.thickness || '18 mm',
+        waterAbs: data.waterAbs || '< 0.1%',
+        durability: data.durability || 'Lifetime',
+        sizes: sizesArr.length ? sizesArr : ['Slab', 'Tile'],
+        finishes: data.finishes || ['Mirror Polish', 'Honed Matte', 'Leather Finish'],
+        images: [imgUrl],
+        fallback: 'https://placehold.co/600x450/E5E7EB/0B0B0B?text=Marble',
+        status: data.status || 'Active'
+      };
     }
 
-    function toggleDrawer(open) {
-      document.getElementById('drawer').classList.toggle('open', open);
-      document.getElementById('drawerBackdrop').classList.toggle('open', open);
-    }
-    function drawerGo(view) { toggleDrawer(false); openView(view); }
-    function filterAndGo(cat) { activeCategory = cat; openView('products'); }
-
-    function updateWishBadge() {
-      const badge = document.getElementById('wishBadge');
-      badge.textContent = wishlist.length;
-      badge.classList.toggle('hidden', wishlist.length === 0);
-    }
-
-    function toggleWishlist(id) {
-      const idx = wishlist.indexOf(id);
-      if (idx > -1) {
-        wishlist.splice(idx, 1);
-        showToast('Removed from wishlist');
-      } else {
-        wishlist.push(id);
-        showToast('Added to wishlist');
-      }
-      localStorage.setItem('asis_wishlist', JSON.stringify(wishlist));
-      updateWishBadge();
-      renderProducts();
-      if (currentView === 'wishlist') renderWishlist();
-    }
-
-    function clearWishlist() {
-      wishlist = [];
-      localStorage.setItem('asis_wishlist', '[]');
-      updateWishBadge();
-      renderProducts();
-      showToast('Wishlist cleared');
-    }
-
-    function renderFeatured() {
-      const item = products.find(p => p.featured) || products[0];
-      if (!item) return;
-      document.getElementById('featuredContainer').innerHTML = `
-        <div class="featured-card" onclick="openView('products')">
-          <img src="${item.image}" alt="${item.name}">
-          <div class="featured-info">
-            <h4>${item.name}</h4>
-            <p>${item.subtitle || item.category}</p>
-            <span class="pill">${item.badge || item.category}</span>
-          </div>
-        </div>`;
-    }
-
-    function renderChips() {
-      document.getElementById('categoryChips').innerHTML = categories.map(cat => `
-        <button class="chip ${cat === activeCategory ? 'active' : ''}" onclick="activeCategory='${cat}';renderChips();renderProducts();">${cat}</button>
-      `).join('');
-    }
-
-    function renderProducts() {
-      renderChips();
-      const filtered = activeCategory === 'All' ? products : products.filter(p => p.category === activeCategory);
-      document.getElementById('productGrid').innerHTML = filtered.length ? filtered.map(p => {
-        const saved = wishlist.includes(p.id);
-        return `
-          <div class="product-card">
-            <div class="product-img-wrap">
-              <img src="${p.image}" alt="${p.name}" onclick="openLightbox('${p.image}','${(p.name || '').replace(/'/g, "\\'")}')">
-              <button class="wish-btn ${saved ? 'active' : ''}" onclick="toggleWishlist('${p.id}')" aria-label="Save">
-                <svg width="16" height="16" fill="${saved ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/>
-                </svg>
-              </button>
-            </div>
-            <div class="product-body">
-              <h4>${p.name}</h4>
-              <p>${p.category}</p>
-            </div>
-          </div>`;
-      }).join('') : '<div class="empty-state" style="grid-column:1/-1;">No products in this category yet.</div>';
-    }
-
-    function renderGallery() {
-      document.getElementById('galleryGrid').innerHTML = galleryItems.map(g => `
-        <div class="gallery-card" onclick="openLightbox('${g.image}','${(g.title || '').replace(/'/g, "\\'")}')">
-          <img src="${g.image}" alt="${g.title || 'Project'}">
-          <span>${g.title || ''}</span>
-        </div>`).join('');
-    }
-
-    function renderWishlist() {
-      const saved = products.filter(p => wishlist.includes(p.id));
-      document.getElementById('wishlistContainer').innerHTML = saved.length ? saved.map(p => `
-        <div class="wish-item">
-          <img src="${p.image}" alt="${p.name}">
-          <div class="wish-item-info">
-            <h4>${p.name}</h4>
-            <p>${p.category}</p>
-          </div>
-          <button class="trash-btn" onclick="toggleWishlist('${p.id}')" aria-label="Remove">
-            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg>
-          </button>
-        </div>`).join('') : '<div class="empty-state">Your wishlist is empty. Tap the heart icon on any product to save it here.</div>';
-    }
-
-    function renderArrivals() {
-      const list = products.filter(p => p.isNew).length ? products.filter(p => p.isNew) : products.slice(0, 2);
-      document.getElementById('arrivalsContainer').innerHTML = list.map(p => `
-        <div class="arrival-card" onclick="openLightbox('${p.image}','${(p.name || '').replace(/'/g, "\\'")}')">
-          <img src="${p.image}" alt="${p.name}">
-          <div class="arrival-card-body">
-            <h4>${p.name}</h4>
-            <p>${p.subtitle || p.category}</p>
-          </div>
-        </div>`).join('');
-    }
-
-    function openLightbox(src, caption) {
-      document.getElementById('lightboxImg').src = src;
-      document.getElementById('lightboxCaption').textContent = caption || '';
-      document.getElementById('lightbox').classList.add('open');
-    }
-    function closeLightbox() { document.getElementById('lightbox').classList.remove('open'); }
-
-    function openWhatsApp() {
-      const name = document.getElementById('enqName').value.trim();
-      const msg = document.getElementById('enqMsg').value.trim();
-      const text = encodeURIComponent(`Assalam Alaikum! I am ${name || 'interested'} in marble from Ali Son's Sisodiya. ${msg}`);
-      window.open(`https://wa.me/${whatsappNumber}?text=${text}`, '_blank');
-    }
-
-    // Synced with admin.html (uses 'item' field, status 'Pending', formatted date)
-    document.getElementById('enquiryForm').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const btn = document.getElementById('enqSubmitBtn');
-      btn.disabled = true;
-      btn.textContent = 'Sending...';
-      try {
-        await db.collection('enquiries').add({
-          name: document.getElementById('enqName').value.trim(),
-          phone: document.getElementById('enqPhone').value.trim(),
-          item: document.getElementById('enqMsg').value.trim(),
-          status: 'Pending',
-          amount: 0,
-          date: new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }),
-          createdAt: firebase.firestore.FieldValue.serverTimestamp()
-        });
-        e.target.reset();
-        showToast('Enquiry sent successfully!');
-      } catch (err) {
-        showToast('Could not send enquiry. Check connection.');
-      } finally {
-        btn.disabled = false;
-        btn.textContent = 'Send Enquiry';
-      }
-    });
-
-    // Live Firestore Sync
+    // Live Firestore Listeners
     db.collection('products').onSnapshot(snap => {
-      if (!snap.empty) {
-        products = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-        const dynamicCats = [...new Set(products.map(p => p.category).filter(Boolean))];
-        categories = ['All', ...dynamicCats];
-        renderFeatured();
-        renderProducts();
-        renderArrivals();
-      }
+      catalog = snap.docs.map(normalizeProduct).filter(p => p.status !== 'Inactive');
+      if (catalog.length && !state.selectedProductId) state.selectedProductId = catalog[0].id;
+      if (['home', 'products', 'wishlist', 'product-detail'].includes(state.screen)) renderScreen();
     });
 
     db.collection('gallery').onSnapshot(snap => {
-      if (!snap.empty) {
-        galleryItems = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-        renderGallery();
+      galleryItems = snap.docs.map(d => {
+        const g = d.data();
+        return {
+          id: d.id,
+          title: g.title || 'Project',
+          cat: g.category || g.cat || 'Temples',
+          loc: g.loc || 'Makrana, Rajasthan',
+          img: g.image || g.img || 'https://placehold.co/600x450/161616/D4AF37?text=Project'
+        };
+      });
+      if (state.screen === 'gallery') renderScreen();
+    });
+
+    db.collection('settings').doc('banner').onSnapshot(doc => {
+      if (doc.exists) {
+        const b = doc.data();
+        if (b.headline) heroSlides[0].title = b.headline;
+        if (b.subtext) heroSlides[0].subtitle = b.subtext;
+        if (b.cta) heroSlides[0].cta = b.cta;
+        if (b.bg) heroSlides[0].image = b.bg;
+        if (state.screen === 'home') renderScreen();
       }
     });
 
-    // Synced with admin.html settings/app
     db.collection('settings').doc('app').onSnapshot(doc => {
       if (doc.exists && doc.data().whatsapp) {
         whatsappNumber = String(doc.data().whatsapp).replace(/\D/g, '');
+        const link = document.getElementById('support-call-link');
+        const txt = document.getElementById('support-call-text');
+        if (link) link.href = 'tel:+' + whatsappNumber;
+        if (txt) txt.textContent = '+' + whatsappNumber;
       }
     });
 
-    // Initial Render
-    document.getElementById('leftNavBtn').onclick = () => toggleDrawer(true);
-    updateWishBadge();
-    renderFeatured();
-    renderProducts();
-    renderGallery();
-    renderArrivals();
+    function getCartTotals() {
+      const subtotal = state.cart.reduce((sum, item) => sum + (item.qty * item.rate), 0);
+      const cgst = Math.round(subtotal * 0.09);
+      const sgst = Math.round(subtotal * 0.09);
+      const freight = (state.includeFreight && state.cart.length > 0) ? 4500 : 0;
+      return { subtotal, cgst, sgst, freight, grandTotal: subtotal + cgst + sgst + freight, totalSqFt: state.cart.reduce((s, i) => s + i.qty, 0) };
+    }
+
+    function updateClock() {
+      const now = new Date();
+      const clock = document.getElementById('live-clock');
+      if (clock) clock.textContent = `${now.getHours() % 12 || 12}:${String(now.getMinutes()).padStart(2, '0')}`;
+    }
+    updateClock(); setInterval(updateClock, 30000);
+
+    setInterval(() => {
+      if (state.screen === 'home') {
+        state.heroIndex = (state.heroIndex + 1) % heroSlides.length;
+        const heroImg = document.getElementById('hero-img');
+        const heroTitle = document.getElementById('hero-title');
+        const heroSub = document.getElementById('hero-sub');
+        if (heroImg && heroTitle && heroSub) {
+          const s = heroSlides[state.heroIndex];
+          heroImg.src = s.image; heroTitle.textContent = s.title; heroSub.textContent = s.subtitle;
+          document.querySelectorAll('.hero-dot').forEach((d, idx) => {
+            d.className = `hero-dot h-1.5 rounded-full transition-all ${idx === state.heroIndex ? 'w-5 bg-gold' : 'w-1.5 bg-white/50'}`;
+          });
+        }
+      }
+    }, 4500);
+
+    let splashTimer = setTimeout(enterApp, 1800);
+    function enterApp() {
+      clearTimeout(splashTimer);
+      const sp = document.getElementById('splash-screen');
+      if (!sp) return;
+      sp.classList.add('opacity-0', 'pointer-events-none');
+      setTimeout(() => sp.classList.add('hidden'), 500);
+    }
+
+    function toggleDrawer(open) {
+      document.getElementById('side-drawer').classList.toggle('-translate-x-full', !open);
+      document.getElementById('drawer-backdrop').classList.toggle('hidden', !open);
+    }
+    function drawerGo(screen) { toggleDrawer(false); navigate(screen); }
+
+    function toggleSupportSheet(open) {
+      document.getElementById('support-sheet').classList.toggle('translate-y-full', !open);
+      document.getElementById('support-backdrop').classList.toggle('hidden', !open);
+    }
+
+    async function submitCallback(e) {
+      e.preventDefault();
+      const phone = document.getElementById('cb-phone').value.trim();
+      try {
+        await db.collection('enquiries').add({
+          name: 'Callback Request', phone, item: 'Requested instant callback', amount: 0, status: 'Pending',
+          date: new Date().toLocaleDateString('en-GB', { day:'2-digit', month:'short', year:'numeric' })
+        });
+      } catch (err) { console.error(err); }
+      toggleSupportSheet(false); e.target.reset();
+      showToast('Callback requested! Our desk will call shortly.');
+    }
+
+    function toggleSearchOverlay(open) {
+      const ov = document.getElementById('search-overlay');
+      ov.classList.toggle('hidden', !open);
+      if (open) {
+        const inp = document.getElementById('global-search-input');
+        inp.value = ''; handleGlobalSearch(''); setTimeout(() => inp.focus(), 100);
+      }
+    }
+    function handleGlobalSearch(q) {
+      const res = document.getElementById('search-results');
+      const term = q.trim().toLowerCase();
+      const matches = catalog.filter(i => !term || i.name.toLowerCase().includes(term) || i.grade.toLowerCase().includes(term) || i.category.toLowerCase().includes(term));
+      res.innerHTML = matches.length
+        ? matches.map(m => `
+          <button onclick="toggleSearchOverlay(false); navigate('product-detail', { productId: '${m.id}' })" class="w-full flex items-center gap-3 p-2 rounded-xl hover:bg-surface text-left transition">
+            <img src="${m.images[0]}" class="w-10 h-10 rounded-lg object-cover shrink-0" />
+            <div class="min-w-0 flex-1">
+              <p class="text-xs font-semibold text-paper truncate">${m.name}</p>
+              <p class="text-[10px] text-gold">${m.category} • ₹${m.avgRate}/sq.ft</p>
+            </div>
+          </button>`).join('')
+        : `<p class="text-xs text-muted text-center py-4">No marble found for "${q}"</p>`;
+    }
+
+    let toastTimer;
+    function showToast(text) {
+      const t = document.getElementById('toast');
+      document.getElementById('toast-text').textContent = text;
+      t.classList.remove('opacity-0', 'translate-y-2'); t.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { t.classList.add('opacity-0', 'translate-y-2'); t.classList.remove('opacity-100', 'translate-y-0'); }, 2300);
+    }
+
+    function openInfoModal(title, bodyHtml) {
+      document.getElementById('modal-title').textContent = title;
+      document.getElementById('modal-body').innerHTML = bodyHtml;
+      document.getElementById('info-modal').classList.remove('hidden');
+    }
+    function closeInfoModal() { document.getElementById('info-modal').classList.add('hidden'); }
+
+    function openLightbox(id) {
+      const g = galleryItems.find(x => x.id === id); if (!g) return;
+      document.getElementById('lightbox-img').src = g.img;
+      document.getElementById('lightbox-title').textContent = g.title;
+      document.getElementById('lightbox-meta').textContent = `${g.cat} • ${g.loc}`;
+      document.getElementById('lightbox').classList.remove('hidden');
+    }
+    function closeLightbox() { document.getElementById('lightbox').classList.add('hidden'); }
+
+    function toggleWishlist(id, e) {
+      if (e) e.stopPropagation();
+      if (state.wishlist.has(id)) { state.wishlist.delete(id); showToast('Removed from Wishlist'); }
+      else { state.wishlist.add(id); showToast('Saved to Wishlist'); }
+      persistLocal(); updateBadges(); renderScreen();
+    }
+
+    function updateBadges(animateCart = false) {
+      const wb = document.getElementById('wishlist-badge');
+      wb.textContent = state.wishlist.size; wb.classList.toggle('hidden', state.wishlist.size === 0);
+      const cb = document.getElementById('cart-badge');
+      cb.textContent = state.cart.length; cb.classList.toggle('hidden', state.cart.length === 0);
+      if (animateCart) { cb.classList.remove('badge-pop'); void cb.offsetWidth; cb.classList.add('badge-pop'); }
+      const dc = document.getElementById('drawer-cart-count'); if (dc) dc.textContent = state.cart.length;
+      const doc = document.getElementById('drawer-order-count'); if (doc) doc.textContent = state.orders.length;
+    }
+
+    function addToCart(productId, finish, size, qty, e) {
+      if (e) e.stopPropagation();
+      const item = catalog.find(i => i.id === productId); if (!item) return;
+      const fin = finish || item.finishes[0], sz = size || item.sizes[0], area = qty || 100;
+      const existing = state.cart.find(c => c.id === productId && c.finish === fin && c.size === sz);
+      if (existing) existing.qty += area;
+      else state.cart.push({ id: item.id, name: item.name, finish: fin, size: sz, qty: area, rate: item.avgRate, img: item.images[0] });
+      persistLocal(); updateBadges(true);
+      showToast(`Added ${item.name} (${area} sq.ft)`);
+    }
+
+    function updateCartQty(idx, delta) {
+      if (!state.cart[idx]) return;
+      state.cart[idx].qty = Math.max(50, state.cart[idx].qty + delta);
+      persistLocal(); updateBadges(); renderScreen();
+    }
+    function removeCartItem(idx) {
+      state.cart.splice(idx, 1); persistLocal(); updateBadges(); renderScreen(); showToast('Item removed');
+    }
+    function enquireCartItems() {
+      const { totalSqFt, grandTotal } = getCartTotals();
+      const summary = state.cart.map(c => `${c.name} (${c.finish}, ${c.size}, ${c.qty} sq.ft)`).join('; ');
+      state.prefillProduct = `Cart Enquiry (${state.cart.length} items, ${totalSqFt} sq.ft, est. ${formatINR(grandTotal)}): ${summary}`;
+      navigate('enquiry', { enquiryTab: 'quote' });
+    }
+
+    function navigate(screen, opts = {}) {
+      if (opts.category !== undefined) state.catalogFilter = opts.category;
+      if (opts.productId !== undefined) {
+        state.selectedProductId = opts.productId; state.selectedThumb = 0;
+        const p = catalog.find(x => x.id === opts.productId);
+        if (p) { state.selectedSize = p.sizes[0]; state.selectedFinish = p.finishes[0]; }
+      }
+      if (opts.prefill !== undefined) state.prefillProduct = opts.prefill;
+      if (opts.enquiryTab !== undefined) state.enquiryTab = opts.enquiryTab;
+      if (opts.invoiceNo !== undefined) state.activeInvoiceNo = opts.invoiceNo;
+
+      const rootTabs = ['home', 'products', 'gallery', 'orders'];
+      if (rootTabs.includes(screen)) state.history = [];
+      else if (state.screen !== screen) state.history.push(state.screen);
+      state.screen = screen;
+      document.getElementById('screen-container').scrollTop = 0;
+      renderScreen();
+    }
+    function goBack() { state.screen = state.history.pop() || 'home'; renderScreen(); }
+
+    function updateChrome() {
+      const titles = {
+        home: "ALI SON'S SISODIYA", products: 'MARBLE CATALOG', 'product-detail': 'PRODUCT DETAIL',
+        cart: 'MY CART', checkout: 'ORDER CHECKOUT', invoice: 'TAX INVOICE / BILL', orders: 'MY ORDERS',
+        'temple-work': 'TEMPLE WORK', 'mosque-work': 'MOSQUE WORK', gallery: 'PROJECT GALLERY',
+        'new-arrivals': 'NEW ARRIVALS', wishlist: 'WISHLIST', enquiry: 'ENQUIRY & QUOTE',
+        about: 'ABOUT US', contact: 'CONTACT US', settings: 'SETTINGS'
+      };
+      document.getElementById('app-bar-title').textContent = titles[state.screen] || "ALI SON'S SISODIYA";
+      const isSub = !['home', 'products', 'gallery', 'orders'].includes(state.screen);
+      document.getElementById('back-btn').classList.toggle('hidden', !isSub);
+      document.getElementById('menu-btn').classList.toggle('hidden', isSub);
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const active = btn.dataset.tab === state.screen;
+        btn.classList.toggle('text-gold', active); btn.classList.toggle('bg-gold/15', active); btn.classList.toggle('text-stone', !active);
+      });
+      document.getElementById('phone-shell').classList.toggle('app-dark', state.darkPreview);
+    }
+
+    function renderScreen() {
+      updateChrome();
+      const el = document.getElementById('screen-container');
+      let html = '';
+
+      if (state.screen === 'home') {
+        const slide = heroSlides[state.heroIndex];
+        html = `
+          <div class="p-3.5 space-y-4 screen-enter">
+            <div onclick="handleHeroClick()" class="relative h-[220px] rounded-2xl overflow-hidden shadow-lg cursor-pointer group">
+              <img id="hero-img" src="${slide.image}" onerror="this.src='${slide.fallback}'" class="w-full h-full object-cover transition duration-700 group-hover:scale-105" />
+              <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/45 to-transparent"></div>
+              <div class="absolute bottom-0 inset-x-0 p-4">
+                <span class="text-[9px] uppercase tracking-[0.2em] font-bold text-obsidian gold-gradient px-2 py-0.5 rounded-full">Makrana Direct</span>
+                <h2 id="hero-title" class="text-paper font-serif text-xl font-bold mt-1.5 leading-tight">${slide.title}</h2>
+                <p id="hero-sub" class="text-stone/90 text-[11px] mt-0.5">${slide.subtitle}</p>
+                <div class="flex items-center justify-between mt-3">
+                  <span class="gold-gradient text-obsidian text-[11px] font-bold px-3.5 py-1.5 rounded-lg">${slide.cta} →</span>
+                  <div class="flex items-center gap-1.5">
+                    ${heroSlides.map((_, idx) => `<span class="hero-dot h-1.5 rounded-full transition-all ${idx === state.heroIndex ? 'w-5 bg-gold' : 'w-1.5 bg-white/50'}"></span>`).join('')}
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2.5 text-center">
+              ${[['Temple Work','ph-bank'],['Mosque Work','ph-mosque'],['Marble Slabs','ph-stack'],['Gallery','ph-images'],['My Orders','ph-receipt'],['Get Quote','ph-file-text']].map(([label, icon], i) => `
+                <button onclick="homeQuickAction(${i})" class="card-surface bg-white border border-stone rounded-xl p-3 flex flex-col items-center justify-center gap-1.5 shadow-sm active:scale-95 transition">
+                  <i class="ph ${icon} text-gold text-xl"></i><span class="text-[10px] font-semibold leading-tight">${label}</span>
+                </button>`).join('')}
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <h3 class="text-xs font-bold font-serif">Featured Quarry Slabs</h3>
+                <button onclick="navigate('products', { category: 'All' })" class="text-[11px] font-semibold text-gold">See All →</button>
+              </div>
+              <div class="flex gap-3 overflow-x-auto no-scrollbar pb-1">
+                ${catalog.length ? catalog.slice(0, 6).map(item => {
+                  const saved = state.wishlist.has(item.id);
+                  return `
+                    <div onclick="navigate('product-detail', { productId: '${item.id}' })" class="card-surface shrink-0 w-[168px] bg-white border border-stone rounded-2xl overflow-hidden shadow-sm cursor-pointer active:scale-95 transition">
+                      <div class="relative h-24">
+                        <img src="${item.images[0]}" onerror="this.src='${item.fallback}'" class="w-full h-full object-cover" />
+                        <span class="absolute top-1.5 left-1.5 bg-obsidian/80 text-gold text-[9px] font-bold px-2 py-0.5 rounded-full">${item.category}</span>
+                        <button onclick="toggleWishlist('${item.id}', event)" class="absolute top-1.5 right-1.5 w-6 h-6 rounded-full bg-obsidian/70 flex items-center justify-center">
+                          <i class="ph${saved ? '-fill' : ''} ph-heart text-xs ${saved ? 'text-gold' : 'text-paper'}"></i>
+                        </button>
+                      </div>
+                      <div class="p-2.5 flex items-center justify-between gap-1">
+                        <div class="min-w-0">
+                          <p class="text-[11px] font-bold truncate">${item.name}</p>
+                          <p class="text-[10px] text-goldDark font-semibold">₹${item.avgRate}/ft²</p>
+                        </div>
+                        <button onclick="addToCart('${item.id}', null, null, 100, event)" class="shrink-0 bg-obsidian text-gold text-[9px] font-bold px-2 py-1 rounded-md">+ Add</button>
+                      </div>
+                    </div>`;
+                }).join('') : `<p class="text-xs text-muted py-4">Products added in Admin Panel will appear here automatically.</p>`}
+              </div>
+            </div>
+
+            <div class="bg-obsidian text-paper rounded-2xl p-3.5 border border-gold/30">
+              <p class="text-[10px] uppercase tracking-widest text-gold font-bold text-center mb-2.5">Why Choose Us</p>
+              <div class="grid grid-cols-2 gap-2.5 text-[11px]">
+                <div class="flex items-center gap-2"><i class="ph-fill ph-medal text-gold text-base"></i><span>30+ Yrs Heritage</span></div>
+                <div class="flex items-center gap-2"><i class="ph-fill ph-buildings text-gold text-base"></i><span>1000+ Projects</span></div>
+                <div class="flex items-center gap-2"><i class="ph-fill ph-mountains text-gold text-base"></i><span>Direct Quarry</span></div>
+                <div class="flex items-center gap-2"><i class="ph-fill ph-truck text-gold text-base"></i><span>Pan-India Supply</span></div>
+              </div>
+            </div>
+          </div>`;
+      } else if (state.screen === 'products') {
+        const dynamicCats = ['All', ...new Set(catalog.map(p => p.category).filter(Boolean))];
+        const q = state.catalogSearch.toLowerCase();
+        const items = catalog.filter(i => {
+          const matchCat = state.catalogFilter === 'All' || i.category === state.catalogFilter;
+          const matchQ = !q || i.name.toLowerCase().includes(q) || i.category.toLowerCase().includes(q);
+          return matchCat && matchQ;
+        });
+        html = `
+          <div class="screen-enter flex flex-col">
+            <div class="p-3 pb-2 sticky top-0 bg-paper z-10 border-b border-stone">
+              <div class="flex items-center card-surface bg-white border border-stone rounded-xl px-3 py-2 mb-2.5">
+                <i class="ph ph-magnifying-glass text-muted mr-2"></i>
+                <input value="${state.catalogSearch}" oninput="state.catalogSearch=this.value; renderScreen();" type="text" placeholder="Filter by marble name or category..." class="bg-transparent text-xs w-full focus:outline-none" />
+              </div>
+              <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+                ${dynamicCats.map(f => `<button onclick="state.catalogFilter='${f}'; renderScreen();" class="shrink-0 text-[11px] font-semibold px-3 py-1 rounded-full border transition ${state.catalogFilter === f ? 'gold-gradient text-obsidian border-gold' : 'card-surface bg-white border-stone'}">${f}</button>`).join('')}
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-3 p-3.5">
+              ${items.length ? items.map(item => {
+                const saved = state.wishlist.has(item.id);
+                return `
+                  <div onclick="navigate('product-detail', { productId: '${item.id}' })" class="card-surface bg-white border border-stone rounded-2xl overflow-hidden shadow-sm cursor-pointer active:scale-[0.98] transition flex flex-col">
+                    <div class="relative h-28">
+                      <img src="${item.images[0]}" onerror="this.src='${item.fallback}'" class="w-full h-full object-cover" />
+                      <span class="absolute top-2 left-2 bg-obsidian/80 text-gold text-[9px] font-bold px-2 py-0.5 rounded-full">${item.category}</span>
+                      <button onclick="toggleWishlist('${item.id}', event)" class="absolute top-2 right-2 w-7 h-7 rounded-full bg-obsidian/70 flex items-center justify-center">
+                        <i class="ph${saved ? '-fill' : ''} ph-heart text-sm ${saved ? 'text-gold' : 'text-paper'}"></i>
+                      </button>
+                    </div>
+                    <div class="p-2.5 flex-1 flex flex-col justify-between gap-2">
+                      <div>
+                        <p class="text-xs font-bold leading-snug line-clamp-1">${item.name}</p>
+                        <p class="text-[10px] font-bold text-goldDark mt-0.5">₹${item.avgRate}/ft²</p>
+                      </div>
+                      <button onclick="addToCart('${item.id}', null, null, 100, event)" class="w-full bg-obsidian text-gold text-[10px] font-bold py-1.5 rounded-lg flex items-center justify-center gap-1 active:scale-95 transition">
+                        <i class="ph ph-plus-circle"></i> Add 100 ft²
+                      </button>
+                    </div>
+                  </div>`;
+              }).join('') : `<p class="col-span-2 text-center text-xs text-muted py-12">No products found.</p>`}
+            </div>
+          </div>`;
+      } else if (state.screen === 'product-detail') {
+        const item = catalog.find(i => i.id === state.selectedProductId) || catalog[0];
+        if (!item) { html = `<div class="p-8 text-center text-xs text-muted">Product not found.</div>`; }
+        else {
+          const saved = state.wishlist.has(item.id);
+          const totalEstimate = state.calcArea * item.avgRate;
+          html = `
+            <div class="pb-20 screen-enter">
+              <div class="relative h-56 bg-obsidian">
+                <img src="${item.images[0]}" onerror="this.src='${item.fallback}'" class="w-full h-full object-cover" />
+                <button onclick="toggleWishlist('${item.id}', event)" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-obsidian/75 flex items-center justify-center shadow">
+                  <i class="ph${saved ? '-fill' : ''} ph-heart text-lg ${saved ? 'text-gold' : 'text-paper'}"></i>
+                </button>
+                <span class="absolute bottom-3 left-3 bg-obsidian/80 text-gold text-[10px] font-bold px-2.5 py-1 rounded-full border border-gold/40">Origin: Makrana • ${item.category}</span>
+              </div>
+              <div class="p-4 space-y-3.5">
+                <div>
+                  <h2 class="font-serif text-xl font-bold">${item.name}</h2>
+                  <p class="muted-text text-xs text-muted">${item.subtitle}</p>
+                  <p class="text-goldDark font-bold text-sm mt-1">₹${item.avgRate} <span class="text-[11px] font-normal text-muted">/ sq. ft.</span></p>
+                </div>
+                <p class="text-xs leading-relaxed opacity-85">${item.description}</p>
+                <div>
+                  <p class="text-xs font-bold mb-1.5">Finish Selector</p>
+                  <div class="flex flex-wrap gap-1.5">
+                    ${item.finishes.map(f => `<button onclick="state.selectedFinish='${f}'; renderScreen();" class="text-[11px] font-semibold px-3 py-1.5 rounded-full border transition ${state.selectedFinish === f ? 'bg-obsidian text-gold border-obsidian' : 'card-surface bg-white border-stone'}">${f}</button>`).join('')}
+                  </div>
+                </div>
+                <div>
+                  <p class="text-xs font-bold mb-1.5">Format / Size</p>
+                  <div class="flex flex-wrap gap-1.5">
+                    ${item.sizes.map(s => `<button onclick="state.selectedSize='${s}'; renderScreen();" class="text-[11px] font-semibold px-3 py-1.5 rounded-full border transition ${state.selectedSize === s ? 'gold-gradient text-obsidian border-gold' : 'card-surface bg-white border-stone'}">${s}</button>`).join('')}
+                  </div>
+                </div>
+                <div class="card-surface bg-white border border-gold/50 rounded-2xl p-3.5 shadow-sm">
+                  <div class="flex items-center justify-between mb-1.5">
+                    <span class="text-xs font-bold flex items-center gap-1.5"><i class="ph ph-calculator text-gold text-base"></i> Area & Cost Estimator</span>
+                    <span id="calc-area-label" class="text-xs font-bold text-goldDark">${state.calcArea} sq. ft.</span>
+                  </div>
+                  <input type="range" min="100" max="5000" step="50" value="${state.calcArea}" oninput="updateCalc(this.value, ${item.avgRate})" class="w-full accent-[#D4AF37]" />
+                  <div class="flex items-center justify-between mt-2 pt-2 border-t border-stone">
+                    <span class="muted-text text-[11px] text-muted">Subtotal (Excl. GST)</span>
+                    <span id="calc-total-label" class="text-sm font-bold">${formatINR(totalEstimate)}</span>
+                  </div>
+                </div>
+              </div>
+              <div class="sticky bottom-0 bg-obsidian/95 backdrop-blur px-3 py-2.5 flex items-center gap-2 border-t border-gold/25">
+                <button onclick="addToCart('${item.id}', '${state.selectedFinish}', '${state.selectedSize}', state.calcArea, event)" class="flex-1 gold-gradient text-obsidian text-xs font-bold py-3 rounded-xl flex items-center justify-center gap-1.5 active:scale-95 transition">
+                  <i class="ph-bold ph-shopping-cart-simple text-base"></i> Add to Cart
+                </button>
+                <button onclick="navigate('enquiry', { enquiryTab: 'quote', prefill: '${item.name} (${state.selectedSize}, ${state.selectedFinish}, ${state.calcArea} sq.ft)' })" class="flex-1 bg-surface border border-gold/50 text-gold text-xs font-bold py-3 rounded-xl active:scale-95 transition">Enquire Now</button>
+              </div>
+            </div>`;
+        }
+      } else if (state.screen === 'cart') {
+        const { subtotal, cgst, sgst, freight, grandTotal, totalSqFt } = getCartTotals();
+        html = state.cart.length === 0
+          ? `<div class="h-full flex flex-col items-center justify-center p-8 text-center screen-enter">
+              <div class="w-16 h-16 rounded-full bg-gold/15 flex items-center justify-center mb-3"><i class="ph ph-shopping-cart text-3xl text-gold"></i></div>
+              <p class="font-serif font-bold text-base">Your Cart is Empty</p>
+              <p class="muted-text text-xs text-muted mt-1">Select marble slabs to calculate GST or place an order.</p>
+              <button onclick="navigate('products')" class="mt-4 gold-gradient text-obsidian text-xs font-bold px-5 py-2.5 rounded-xl">Browse Catalog</button>
+            </div>`
+          : `<div class="p-4 space-y-3.5 pb-6 screen-enter">
+              <div class="flex items-center justify-between">
+                <p class="text-xs font-bold">${state.cart.length} Item(s) • ${totalSqFt} sq. ft.</p>
+                <button onclick="state.cart=[]; persistLocal(); updateBadges(); renderScreen();" class="text-[11px] text-red-500 font-semibold">Clear Cart</button>
+              </div>
+              <div class="space-y-2.5">
+                ${state.cart.map((c, idx) => `
+                  <div class="card-surface bg-white border border-stone rounded-2xl p-3 flex gap-3 shadow-sm">
+                    <img src="${c.img}" class="w-16 h-16 rounded-xl object-cover shrink-0" />
+                    <div class="flex-1 min-w-0">
+                      <div class="flex items-start justify-between gap-2">
+                        <p class="text-xs font-bold truncate">${c.name}</p>
+                        <button onclick="removeCartItem(${idx})" class="text-muted hover:text-red-500 shrink-0"><i class="ph ph-trash text-base"></i></button>
+                      </div>
+                      <p class="muted-text text-[10px] text-muted">${c.finish} • ${c.size} • ₹${c.rate}/ft²</p>
+                      <div class="flex items-center justify-between mt-2">
+                        <div class="flex items-center gap-2 bg-paper border border-stone rounded-lg px-1.5 py-0.5">
+                          <button onclick="updateCartQty(${idx}, -50)" class="w-5 h-5 flex items-center justify-center font-bold text-obsidian">−</button>
+                          <span class="text-[11px] font-bold text-obsidian min-w-[52px] text-center">${c.qty} ft²</span>
+                          <button onclick="updateCartQty(${idx}, 50)" class="w-5 h-5 flex items-center justify-center font-bold text-obsidian">+</button>
+                        </div>
+                        <span class="text-xs font-bold text-goldDark">${formatINR(c.qty * c.rate)}</span>
+                      </div>
+                    </div>
+                  </div>`).join('')}
+              </div>
+              <label class="card-surface bg-white border border-stone rounded-xl p-3 flex items-center justify-between cursor-pointer text-xs">
+                <span class="flex items-center gap-2 font-medium"><i class="ph ph-truck text-gold text-lg"></i> Add Freight & Loading (Est.)</span>
+                <div class="flex items-center gap-2"><span class="font-bold">₹4,500</span><input type="checkbox" ${state.includeFreight ? 'checked' : ''} onchange="state.includeFreight=this.checked; renderScreen();" class="accent-[#D4AF37] w-4 h-4" /></div>
+              </label>
+              <div class="card-surface bg-white border border-gold/40 rounded-2xl p-3.5 space-y-2 text-xs">
+                <p class="font-serif font-bold text-sm pb-1 border-b border-stone">Price Breakdown (INR)</p>
+                <div class="flex justify-between"><span class="muted-text text-muted">Subtotal</span><span class="font-semibold">${formatINR(subtotal)}</span></div>
+                <div class="flex justify-between"><span class="muted-text text-muted">CGST (9%)</span><span>${formatINR(cgst)}</span></div>
+                <div class="flex justify-between"><span class="muted-text text-muted">SGST (9%)</span><span>${formatINR(sgst)}</span></div>
+                ${state.includeFreight ? `<div class="flex justify-between"><span class="muted-text text-muted">Freight & Loading</span><span>${formatINR(freight)}</span></div>` : ''}
+                <div class="flex justify-between pt-2 border-t border-stone text-sm font-bold"><span>Grand Total</span><span class="text-goldDark">${formatINR(grandTotal)}</span></div>
+              </div>
+              <div class="space-y-2 pt-1">
+                <button onclick="navigate('checkout')" class="w-full gold-gradient text-obsidian font-bold text-xs py-3.5 rounded-xl flex items-center justify-center gap-2 active:scale-95 transition"><i class="ph-bold ph-check-circle text-base"></i> Place Order & Generate Bill</button>
+                <button onclick="enquireCartItems()" class="w-full bg-obsidian text-gold border border-gold/40 font-bold text-xs py-3 rounded-xl flex items-center justify-center gap-2 active:scale-95 transition"><i class="ph ph-file-text text-base"></i> Enquire Cart Items</button>
+              </div>
+            </div>`;
+      } else if (state.screen === 'checkout') {
+        const { grandTotal, totalSqFt } = getCartTotals();
+        html = `
+          <div class="p-4 space-y-3.5 screen-enter">
+            <div class="bg-obsidian text-paper rounded-2xl p-3.5 border border-gold/35 flex items-center justify-between">
+              <div><p class="text-[10px] text-gold uppercase tracking-wider font-bold">Order Summary</p><p class="text-xs font-semibold mt-0.5">${state.cart.length} Item(s) • ${totalSqFt} sq. ft.</p></div>
+              <div class="text-right"><p class="text-[10px] text-stone/70">Payable (Incl. GST)</p><p class="text-base font-bold text-gold">${formatINR(grandTotal)}</p></div>
+            </div>
+            <form onsubmit="placeOrder(event)" class="space-y-3">
+              <div><label class="block text-[11px] font-semibold muted-text text-muted mb-1">Customer Full Name *</label><input id="chk-name" required type="text" placeholder="Enter full name" class="card-surface w-full bg-white border border-stone rounded-xl px-3.5 py-2.5 text-xs focus:outline-none focus:border-gold" /></div>
+              <div><label class="block text-[11px] font-semibold muted-text text-muted mb-1">Mobile Number *</label><input id="chk-phone" required type="tel" placeholder="+91 98290 00000" class="card-surface w-full bg-white border border-stone rounded-xl px-3.5 py-2.5 text-xs focus:outline-none focus:border-gold" /></div>
+              <div><label class="block text-[11px] font-semibold muted-text text-muted mb-1">Billing / Delivery Address *</label><textarea id="chk-address" required rows="2" placeholder="Plot / Street, City, State, PIN" class="card-surface w-full bg-white border border-stone rounded-xl px-3.5 py-2.5 text-xs focus:outline-none focus:border-gold"></textarea></div>
+              <div><label class="block text-[11px] font-semibold muted-text text-muted mb-1">Payment Mode *</label>
+                <div class="space-y-1.5 text-xs">
+                  <label class="card-surface bg-white border border-stone rounded-xl p-2.5 flex items-center gap-2.5"><input type="radio" name="paymode" value="UPI / Online" checked class="accent-[#D4AF37]" /> UPI / Online</label>
+                  <label class="card-surface bg-white border border-stone rounded-xl p-2.5 flex items-center gap-2.5"><input type="radio" name="paymode" value="Bank Transfer (NEFT/RTGS)" class="accent-[#D4AF37]" /> Bank Transfer (NEFT/RTGS)</label>
+                  <label class="card-surface bg-white border border-stone rounded-xl p-2.5 flex items-center gap-2.5"><input type="radio" name="paymode" value="Cash on Delivery / Advance" class="accent-[#D4AF37]" /> Cash on Delivery / Advance</label>
+                </div>
+              </div>
+              <button type="submit" class="w-full gold-gradient text-obsidian font-bold text-xs py-3.5 rounded-xl flex items-center justify-center gap-2 active:scale-95 transition"><i class="ph-bold ph-receipt text-base"></i> Confirm Order & Generate Invoice</button>
+            </form>
+          </div>`;
+      } else if (state.screen === 'invoice') {
+        const order = state.orders.find(o => o.invoiceNo === state.activeInvoiceNo) || state.orders[0];
+        if (!order) { html = `<div class="p-8 text-center text-xs text-muted">No invoice found.</div>`; }
+        else {
+          html = `
+            <div class="p-3.5 space-y-3 screen-enter">
+              <div class="no-print bg-emerald-600/15 border border-emerald-500/40 rounded-xl p-2.5 flex items-center gap-2.5 text-xs">
+                <i class="ph-fill ph-check-circle text-emerald-600 text-xl shrink-0"></i>
+                <div><p class="font-bold text-emerald-800">Order Confirmed & Invoice Ready</p><p class="text-[10px] text-emerald-700">${order.invoiceNo}</p></div>
+              </div>
+              <div class="invoice-paper bg-white text-obsidian rounded-2xl border border-gold/50 shadow-md overflow-hidden">
+                <div class="bg-obsidian text-paper p-4 border-b-2 border-gold flex items-start justify-between">
+                  <div>
+                    <p class="font-serif text-gold font-bold text-sm tracking-wider">ALI SON'S SISODIYA MARBLE</p>
+                    <p class="text-[9.5px] text-stone/80 mt-0.5">Bypass Road, Makrana, Rajasthan 341505</p>
+                  </div>
+                  <div class="text-right"><span class="text-[9px] uppercase tracking-widest bg-gold text-obsidian font-bold px-2 py-0.5 rounded">Tax Invoice</span><p class="text-[10px] text-stone/80 mt-1 font-mono">${order.invoiceNo}</p></div>
+                </div>
+                <div class="p-3.5 space-y-3 text-[10.5px]">
+                  <div class="flex justify-between gap-2 pb-2.5 border-b border-stone">
+                    <div><p class="text-[9px] uppercase text-muted font-bold">Billed To</p><p class="font-bold text-xs">${order.customer.name}</p><p class="text-muted">${order.customer.phone}</p><p class="text-muted max-w-[175px]">${order.customer.address}</p></div>
+                    <div class="text-right"><p class="text-[9px] uppercase text-muted font-bold">Date</p><p>${order.date}</p><p class="text-[9px] text-muted mt-0.5">${order.customer.paymentMode}</p></div>
+                  </div>
+                  <table class="w-full text-left border-collapse">
+                    <thead><tr class="border-b border-obsidian/20 text-[9.5px] text-muted uppercase"><th class="py-1.5">Item</th><th class="py-1.5 text-right">Qty</th><th class="py-1.5 text-right">Rate</th><th class="py-1.5 text-right">Amount</th></tr></thead>
+                    <tbody class="divide-y divide-stone">
+                      ${order.items.map(it => `<tr><td class="py-2 pr-1"><p class="font-bold">${it.name}</p><p class="text-[9px] text-muted">${it.finish} • ${it.size}</p></td><td class="py-2 text-right">${it.qty} ft²</td><td class="py-2 text-right">₹${it.rate}</td><td class="py-2 text-right font-semibold">${formatINR(it.qty * it.rate)}</td></tr>`).join('')}
+                    </tbody>
+                  </table>
+                  <div class="pt-2 border-t border-stone space-y-1">
+                    <div class="flex justify-between"><span class="text-muted">Subtotal</span><span>${formatINR(order.subtotal)}</span></div>
+                    <div class="flex justify-between"><span class="text-muted">CGST (9%)</span><span>${formatINR(order.cgst)}</span></div>
+                    <div class="flex justify-between"><span class="text-muted">SGST (9%)</span><span>${formatINR(order.sgst)}</span></div>
+                    <div class="flex justify-between"><span class="text-muted">Freight</span><span>${formatINR(order.freight)}</span></div>
+                    <div class="flex justify-between pt-2 border-t border-obsidian/30 text-xs font-bold"><span>Grand Total</span><span>${formatINR(order.grandTotal)}</span></div>
+                  </div>
+                </div>
+              </div>
+              <div class="no-print space-y-2">
+                <button onclick="window.print()" class="w-full gold-gradient text-obsidian font-bold text-xs py-3 rounded-xl flex items-center justify-center gap-2"><i class="ph-bold ph-printer text-base"></i> Print / Save PDF Invoice</button>
+                <button onclick="shareInvoiceWhatsApp('${order.invoiceNo}')" class="w-full bg-emerald-600 text-white font-bold text-xs py-2.5 rounded-xl flex items-center justify-center gap-1.5"><i class="ph-fill ph-whatsapp-logo text-base"></i> Share Invoice on WhatsApp</button>
+              </div>
+            </div>`;
+        }
+      } else if (state.screen === 'orders') {
+        html = state.orders.length
+          ? `<div class="p-4 space-y-3 screen-enter">
+              <div class="flex items-center justify-between"><h2 class="font-serif text-base font-bold">Order History</h2><span class="text-[10px] font-bold bg-gold/20 text-goldDark px-2.5 py-0.5 rounded-full">${state.orders.length} Orders</span></div>
+              ${state.orders.map(o => `
+                <div class="card-surface bg-white border border-stone rounded-2xl p-3.5 shadow-sm space-y-2">
+                  <div class="flex items-start justify-between"><div><p class="text-xs font-bold font-mono">${o.invoiceNo}</p><p class="muted-text text-[10px] text-muted">${o.date}</p></div><span class="text-[9px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">${o.status}</span></div>
+                  <p class="text-[11px] font-medium truncate">${o.items.map(i => `${i.name} (${i.qty} ft²)`).join(', ')}</p>
+                  <div class="flex items-center justify-between pt-2 border-t border-stone"><span class="text-xs font-bold text-goldDark">${formatINR(o.grandTotal)}</span><button onclick="navigate('invoice', { invoiceNo: '${o.invoiceNo}' })" class="bg-obsidian text-gold text-[10px] font-bold px-3 py-1.5 rounded-lg">View Invoice</button></div>
+                </div>`).join('')}
+            </div>`
+          : `<div class="h-full flex flex-col items-center justify-center p-8 text-center screen-enter"><i class="ph ph-receipt text-5xl text-muted/40 mb-2"></i><p class="font-serif font-bold text-base">No Orders Yet</p><button onclick="navigate('products')" class="mt-4 gold-gradient text-obsidian text-xs font-bold px-5 py-2.5 rounded-xl">Explore Catalog</button></div>`;
+      } else if (state.screen === 'temple-work') {
+        const tabs = ['Home Temple', 'Big Star Temple', 'Carving'];
+        html = `<div class="p-4 space-y-4 screen-enter"><div class="flex gap-1.5 overflow-x-auto no-scrollbar">${tabs.map(t => `<button onclick="state.templeTab='${t}'; renderScreen();" class="shrink-0 text-xs font-semibold px-3.5 py-1.5 rounded-full border ${state.templeTab === t ? 'gold-gradient text-obsidian border-gold' : 'card-surface bg-white border-stone'}">${t}</button>`).join('')}</div><div class="rounded-2xl overflow-hidden border border-gold/40 bg-obsidian text-paper"><img src="https://images.unsplash.com/photo-1582510003544-4d00b7f74220?w=900&q=80" class="w-full h-44 object-cover" /><div class="p-4"><p class="text-[10px] uppercase tracking-widest text-gold font-bold">${state.templeTab}</p><h3 class="font-serif text-lg font-bold mt-0.5">Hand-Carved Sacred Marble</h3><p class="text-xs text-stone/80 mt-1">Crafted from pure Makrana white marble with custom pillars and arches.</p><button onclick="navigate('enquiry', { enquiryTab: 'quote', prefill: 'Temple Work: ${state.templeTab}' })" class="mt-3 gold-gradient text-obsidian text-xs font-bold px-4 py-2 rounded-lg">Request Design Quote</button></div></div></div>`;
+      } else if (state.screen === 'mosque-work') {
+        const tabs = ['Jali Work', 'Dome', 'Mihrab', 'Minaret'];
+        html = `<div class="p-4 space-y-4 screen-enter"><div class="flex gap-1.5 overflow-x-auto no-scrollbar">${tabs.map(t => `<button onclick="state.mosqueTab='${t}'; renderScreen();" class="shrink-0 text-xs font-semibold px-3.5 py-1.5 rounded-full border ${state.mosqueTab === t ? 'gold-gradient text-obsidian border-gold' : 'card-surface bg-white border-stone'}">${t}</button>`).join('')}</div><div class="rounded-2xl overflow-hidden border border-gold/40 bg-obsidian text-paper"><img src="https://images.unsplash.com/photo-1548013146-72479768bada?w=900&q=80" class="w-full h-44 object-cover" /><div class="p-4"><p class="text-[10px] uppercase tracking-widest text-gold font-bold">${state.mosqueTab}</p><h3 class="font-serif text-lg font-bold mt-0.5">Timeless Islamic Stonework</h3><p class="text-xs text-stone/80 mt-1">Precision CNC & hand-chiseled geometric jali screens and arched mihrabs.</p><button onclick="navigate('enquiry', { enquiryTab: 'quote', prefill: 'Mosque Work: ${state.mosqueTab}' })" class="mt-3 gold-gradient text-obsidian text-xs font-bold px-4 py-2 rounded-lg">Request Mosque Quote</button></div></div></div>`;
+      } else if (state.screen === 'gallery') {
+        const gTabs = ['All', ...new Set(galleryItems.map(g => g.cat).filter(Boolean))];
+        const shown = state.galleryFilter === 'All' ? galleryItems : galleryItems.filter(g => g.cat === state.galleryFilter);
+        html = `
+          <div class="screen-enter">
+            <div class="flex gap-1.5 overflow-x-auto no-scrollbar p-3 border-b border-stone sticky top-0 bg-paper z-10">
+              ${gTabs.map(t => `<button onclick="state.galleryFilter='${t}'; renderScreen();" class="shrink-0 text-[11px] font-semibold px-3 py-1 rounded-full border ${state.galleryFilter === t ? 'gold-gradient text-obsidian border-gold' : 'card-surface bg-white border-stone'}">${t}</button>`).join('')}
+            </div>
+            <div class="grid grid-cols-2 gap-2.5 p-3.5">
+              ${shown.length ? shown.map((g, i) => `
+                <div onclick="openLightbox('${g.id}')" class="relative ${i % 3 === 0 ? 'h-48' : 'h-36'} rounded-2xl overflow-hidden cursor-pointer border border-stone group">
+                  <img src="${g.img}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+                  <div class="absolute inset-x-0 bottom-0 p-2 bg-gradient-to-t from-obsidian/90 to-transparent"><p class="text-paper text-[11px] font-semibold truncate">${g.title}</p><p class="text-gold text-[9px] truncate">${g.loc}</p></div>
+                </div>`).join('') : `<p class="col-span-2 text-center text-xs text-muted py-12">Gallery photos uploaded in Admin Panel will appear here.</p>`}
+            </div>
+          </div>`;
+      } else if (state.screen === 'new-arrivals') {
+        html = `<div class="p-4 space-y-3.5 screen-enter"><div class="bg-obsidian text-paper rounded-2xl p-4 border border-gold/40"><p class="text-[10px] uppercase tracking-widest text-gold font-bold">Direct From Makrana Quarry</p><h2 class="font-serif text-lg font-bold mt-0.5">Latest 2026 Lots</h2></div>${newLots.map(l => `<div class="card-surface bg-white border border-stone rounded-2xl overflow-hidden shadow-sm"><div class="relative h-32"><img src="${l.img}" class="w-full h-full object-cover" /><span class="absolute top-2 left-2 bg-obsidian/85 text-gold text-[10px] font-bold px-2.5 py-0.5 rounded-full">${l.lot}</span></div><div class="p-3 flex items-center justify-between"><div><p class="text-xs font-bold">${l.name}</p><p class="muted-text text-[10px] text-muted">${l.dims} • ${l.qty}</p></div><button onclick="openWhatsApp('Sample reservation for ${l.lot}')" class="gold-gradient text-obsidian text-[10px] font-bold px-3 py-1.5 rounded-lg">Reserve</button></div></div>`).join('')}</div>`;
+      } else if (state.screen === 'wishlist') {
+        const saved = catalog.filter(i => state.wishlist.has(i.id));
+        html = saved.length === 0
+          ? `<div class="h-full flex flex-col items-center justify-center p-8 text-center screen-enter"><i class="ph ph-heart text-5xl text-muted/40 mb-2"></i><p class="font-serif font-bold text-base">No Saved Items Yet</p><button onclick="navigate('products')" class="mt-4 gold-gradient text-obsidian text-xs font-bold px-5 py-2.5 rounded-xl">Browse Catalog</button></div>`
+          : `<div class="p-4 space-y-3 screen-enter">${saved.map(item => `<div onclick="navigate('product-detail', { productId: '${item.id}' })" class="card-surface bg-white border border-stone rounded-xl p-2.5 flex items-center gap-3 cursor-pointer"><img src="${item.images[0]}" class="w-16 h-16 rounded-lg object-cover shrink-0" /><div class="flex-1 min-w-0"><p class="text-xs font-bold truncate">${item.name}</p><p class="text-[10px] text-goldDark font-semibold">₹${item.avgRate}/ft²</p></div><button onclick="toggleWishlist('${item.id}', event)" class="p-2 text-muted hover:text-red-500"><i class="ph ph-trash text-lg"></i></button></div>`).join('')}<button onclick="navigate('enquiry', { enquiryTab: 'quote', prefill: '${saved.map(s => s.name).join(', ')}' })" class="w-full gold-gradient text-obsidian text-xs font-bold py-3.5 rounded-xl mt-2">Quote All Saved Items (${saved.length})</button></div>`;
+      } else if (state.screen === 'enquiry') {
+        html = `
+          <div class="p-4 space-y-3.5 screen-enter">
+            <div class="grid grid-cols-2 bg-stone/60 p-1 rounded-xl text-xs font-semibold">
+              <button onclick="state.enquiryTab='contact'; renderScreen();" class="py-2 rounded-lg transition ${state.enquiryTab === 'contact' ? 'bg-obsidian text-gold shadow' : 'text-obsidian/70'}">Contact Enquiry</button>
+              <button onclick="state.enquiryTab='quote'; renderScreen();" class="py-2 rounded-lg transition ${state.enquiryTab === 'quote' ? 'bg-obsidian text-gold shadow' : 'text-obsidian/70'}">Quotation Request</button>
+            </div>
+            <form onsubmit="submitEnquiry(event)" class="space-y-3">
+              <div><label class="block text-[11px] font-semibold muted-text text-muted mb-1">Full Name *</label><input id="enq-name" required type="text" placeholder="Enter your name" class="card-surface w-full bg-white border border-stone rounded-xl px-3.5 py-2.5 text-xs focus:outline-none focus:border-gold" /></div>
+              <div><label class="block text-[11px] font-semibold muted-text text-muted mb-1">Phone Number *</label><input id="enq-phone" required type="tel" placeholder="+91 99000 00000" class="card-surface w-full bg-white border border-stone rounded-xl px-3.5 py-2.5 text-xs focus:outline-none focus:border-gold" /></div>
+              <div><label class="block text-[11px] font-semibold muted-text text-muted mb-1">Selected Items / Requirements</label><textarea id="enq-item" rows="3" placeholder="Project location, quantity, or requirements..." class="card-surface w-full bg-white border border-stone rounded-xl px-3.5 py-2.5 text-xs focus:outline-none focus:border-gold">${state.prefillProduct || ''}</textarea></div>
+              <button type="submit" class="w-full gold-gradient text-obsidian font-bold text-xs py-3.5 rounded-xl active:scale-95 transition">${state.enquiryTab === 'quote' ? 'Submit Quotation Request' : 'Send Enquiry'}</button>
+              <button type="button" onclick="openWhatsApp(state.prefillProduct || 'your marble collection')" class="w-full bg-emerald-600 text-white font-bold text-xs py-3 rounded-xl flex items-center justify-center gap-2"><i class="ph-fill ph-whatsapp-logo text-lg"></i> Share via WhatsApp</button>
+            </form>
+          </div>`;
+      } else if (state.screen === 'about') {
+        html = `<div class="p-4 space-y-4 screen-enter"><img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=800&q=80" class="w-full h-40 object-cover rounded-2xl border border-gold/40" /><div><h2 class="font-serif text-lg font-bold">Ali Son's Sisodiya Marble</h2><p class="text-[11px] text-goldDark font-semibold">Makrana, Rajasthan, India</p><p class="text-xs leading-relaxed mt-2 opacity-85">For over three decades, our family-led enterprise has supplied pure Makrana marble slabs, hand-carved temples, and architectural mosque stonework across India.</p></div></div>`;
+      } else if (state.screen === 'contact') {
+        const addr = "Ali Son's Sisodiya Marble, Bypass Road, Makrana, Rajasthan 341505, India";
+        html = `<div class="p-4 space-y-3 screen-enter"><div class="card-surface bg-white border border-stone rounded-2xl p-4 space-y-3"><div class="flex items-start gap-3"><i class="ph ph-map-pin text-gold text-xl mt-0.5"></i><div class="flex-1"><p class="text-xs font-bold">Office & Quarry Godown</p><p class="muted-text text-xs text-muted">${addr}</p><button onclick="copyText('${addr}')" class="mt-1.5 text-[10px] font-bold text-goldDark flex items-center gap-1"><i class="ph ph-copy"></i> Copy Address</button></div></div><div class="border-t border-stone pt-2.5 flex items-center justify-between"><a href="tel:+${whatsappNumber}" class="flex items-center gap-2 text-xs font-semibold"><i class="ph ph-phone text-gold text-lg"></i> +${whatsappNumber}</a><button onclick="toggleSupportSheet(true)" class="text-[10px] gold-gradient text-obsidian font-bold px-2.5 py-1 rounded-lg">Call Support</button></div></div></div>`;
+      } else if (state.screen === 'settings') {
+        html = `<div class="p-4 space-y-3 screen-enter"><div class="card-surface bg-white border border-stone rounded-2xl divide-y divide-stone text-xs"><button onclick="navigate('orders')" class="w-full p-3.5 flex items-center justify-between"><span class="font-medium">My Orders & GST Invoices</span><i class="ph ph-caret-right text-muted"></i></button><button onclick="state.darkPreview=!state.darkPreview; renderScreen();" class="w-full p-3.5 flex items-center justify-between"><span class="font-medium">Appearance</span><span class="text-goldDark font-bold">${state.darkPreview ? 'Dark' : 'Light'}</span></button><button onclick="toggleSupportSheet(true)" class="w-full p-3.5 flex items-center justify-between text-goldDark font-semibold"><span>Call Support & Dispatch</span><i class="ph-fill ph-phone-call text-lg"></i></button></div></div>`;
+      }
+      el.innerHTML = html;
+    }
+
+    async function placeOrder(e) {
+      e.preventDefault();
+      const name = document.getElementById('chk-name').value.trim();
+      const phone = document.getElementById('chk-phone').value.trim();
+      const address = document.getElementById('chk-address').value.trim();
+      const paymentMode = document.querySelector('input[name="paymode"]:checked').value;
+      const { subtotal, cgst, sgst, freight, grandTotal } = getCartTotals();
+      const invoiceNo = `ASSM/2026-27/${Math.floor(1000 + Math.random() * 9000)}`;
+      const now = new Date();
+      const dateStr = now.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
+      const itemsSummary = state.cart.map(c => `${c.name} (${c.qty} ft²)`).join(', ');
+
+      const newOrder = { invoiceNo, date: dateStr, status: 'Order Confirmed', customer: { name, phone, address, paymentMode }, paymentStatus: paymentMode.includes('Cash') ? 'Booking Confirmed' : 'Pending Verification', items: JSON.parse(JSON.stringify(state.cart)), subtotal, cgst, sgst, freight, grandTotal };
+      state.orders.unshift(newOrder);
+      state.cart = []; state.activeInvoiceNo = invoiceNo;
+      persistLocal(); updateBadges();
+
+      // Send order directly to Admin Panel enquiries
+      try {
+        await db.collection('enquiries').add({
+          name, phone, item: `ORDER ${invoiceNo}: ${itemsSummary}`, amount: grandTotal, status: 'Pending', date: dateStr,
+          createdAt: firebase.firestore.FieldValue.serverTimestamp()
+        });
+      } catch (err) { console.error(err); }
+
+      showToast(`Order Confirmed! Bill ${invoiceNo}`);
+      navigate('invoice', { invoiceNo });
+    }
+
+    async function submitEnquiry(e) {
+      e.preventDefault();
+      const name = document.getElementById('enq-name').value.trim();
+      const phone = document.getElementById('enq-phone').value.trim();
+      const item = document.getElementById('enq-item').value.trim() || 'General Marble Enquiry';
+      try {
+        await db.collection('enquiries').add({
+          name, phone, item, amount: 0, status: 'Pending',
+          date: new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }),
+          createdAt: firebase.firestore.FieldValue.serverTimestamp()
+        });
+        showToast('Enquiry sent successfully!');
+        e.target.reset();
+        state.prefillProduct = '';
+      } catch (err) { showToast('Error sending enquiry.'); }
+    }
+
+    function shareInvoiceWhatsApp(invoiceNo) {
+      const o = state.orders.find(x => x.invoiceNo === invoiceNo); if (!o) return;
+      const text = encodeURIComponent(`Ali Son's Sisodiya Marble — Invoice\nNo: ${o.invoiceNo}\nCustomer: ${o.customer.name}\nTotal (Incl. GST): ${formatINR(o.grandTotal)}`);
+      window.open(`https://wa.me/${whatsappNumber}?text=${text}`, '_blank');
+    }
+
+    function handleHeroClick() {
+      const s = heroSlides[state.heroIndex];
+      if (s.screen) navigate(s.screen); else navigate('products', { category: s.category || 'All' });
+    }
+    function homeQuickAction(idx) {
+      if (idx === 0) navigate('temple-work');
+      else if (idx === 1) navigate('mosque-work');
+      else if (idx === 2) navigate('products', { category: 'All' });
+      else if (idx === 3) navigate('gallery');
+      else if (idx === 4) navigate('orders');
+      else navigate('enquiry', { enquiryTab: 'quote' });
+    }
+    function updateCalc(val, rate) {
+      state.calcArea = Number(val);
+      document.getElementById('calc-area-label').textContent = `${state.calcArea} sq. ft.`;
+      document.getElementById('calc-total-label').textContent = formatINR(state.calcArea * rate);
+    }
+    function copyText(str) {
+      const ta = document.createElement('textarea'); ta.value = str; document.body.appendChild(ta);
+      ta.select(); document.execCommand('copy'); ta.remove(); showToast('Address copied!');
+    }
+    function openWhatsApp(item) {
+      const msg = encodeURIComponent(`Hello Ali Son's Sisodiya Marble, I need assistance with ${item}.`);
+      window.open(`https://wa.me/${whatsappNumber}?text=${msg}`, '_blank');
+    }
+
+    updateBadges();
+    renderScreen();
   </script>
 </body>
 </html>
